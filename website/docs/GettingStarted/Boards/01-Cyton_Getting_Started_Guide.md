@@ -2,6 +2,7 @@
 id: CytonGS
 title: Cyton Getting Started Guide
 ---
+
 ### Overview
 
 This guide will walk you through setting up your Cyton, connecting it to your computer, and then connecting it to yourself to measure ExG signals (such as EEG, EMG, ECG, or EOG). Please review this guide in its entirety before starting, and consult the [Cyton Biosensing Tutorial Video](https://youtu.be/D5RCu41msT4) for extra guidance. Have fun!
@@ -31,9 +32,8 @@ This guide will walk you through setting up your Cyton, connecting it to your co
 5.  **EEG electrodes:** OpenBCI Gold Cup Electrodes and [Ten20 Paste](https://shop.openbci.com/products/ten20-conductive-paste-8oz-jar)
 
     If you ordered OpenBCI Gold Cup Electrodes and Ten20 Paste, you should have:
-
-    -   10 passive, gold cup electrodes on a color-coded ribbon cable
-    -   A jar of Ten20 conductive electrode paste
+    - 10 passive, gold cup electrodes on a color-coded ribbon cable
+    - A jar of Ten20 conductive electrode paste
 
     If you plan to work with your own cap or electrodes, the [Touch-Proof Adapter](https://shop.openbci.com/products/touch-proof-electrode-cable-adapter) will come in handy: it converts any touch-proof style electrode into one that can be plugged into an OpenBCI board.
 
@@ -51,15 +51,15 @@ This guide will walk you through setting up your Cyton, connecting it to your co
 
 2.  **Place the battery and the case**
 
-    Plug the charged battery into the 2-pin JST battery connector on the back of your Cyton board (see the back view above).
+    Plug the charged battery into the 2-pin JST battery connector on the back of your Cyton board (see the back view above). Then, place the board and battery into the clear case.
 
     :::caution
     Cyton boards have specific input voltage ranges, printed on the back of the board next to the battery connector. Do not supply your board with voltages above this range, or you will damage your board's power supply. For this reason, we recommend that you always use the battery that came with your OpenBCI kit.
     :::
 
+    :::important
     **Important note:** If you are using a non-OpenBCI battery holder (not recommended), please check the polarity (red +/black -) BEFORE powering up your OpenBCI board. A reversed polarity will burn out your board.
-
-    Place the board and battery into the clear case.
+    :::
 
 3.  **Attach your electrodes**
 
@@ -187,10 +187,10 @@ Now that you've got your computer connected to the Cyton, it's time to connect y
 
 To learn how to connect yourself to OpenBCI using your newly set up board, see the following tutorials:
 
--   [EEG Setup](../../GettingStarted/Biosensing-Setups/01-EEG-Setup.md)
--   [EMG Setup](../../GettingStarted/Biosensing-Setups/02-EMG-Setup.md)
--   [ECG Setup](../../GettingStarted/Biosensing-Setups/03-ECG-Setup.md)
--   [Multiple ExG Signals Setup](../../GettingStarted/Biosensing-Setups/04-ExG-Setup.md)
+- [EEG Setup](../../GettingStarted/Biosensing-Setups/01-EEG-Setup.md)
+- [EMG Setup](../../GettingStarted/Biosensing-Setups/02-EMG-Setup.md)
+- [ECG Setup](../../GettingStarted/Biosensing-Setups/03-ECG-Setup.md)
+- [Multiple ExG Signals Setup](../../GettingStarted/Biosensing-Setups/04-ExG-Setup.md)
 
 In the above setups, you may need to adjust the Hardware Settings of the ADS1299 chip, the core piece of technology in the Cyton. [Click here](../../Software/OpenBCISoftware/02_GUI_Widget_Guide.md#hardware-settings) for more info on Cyton Hardware Settings UI in the Time Series Widget. If you are an advanced user, you can look at the GUI console log after changing hardware settings and the [Cyton SDK Guide](../../Cyton/04-OpenBCI_Cyton_SDK.md) to learn how to send custom commands to the Cyton using [any BrainFlow binding](../../ForDevelopers/01-SoftwareDevelopment.md).
 
@@ -205,6 +205,6 @@ If you're having connection issues, try the following steps in order:
 
 If the data coming from your Cyton looks choppy, the FTDI driver settings may need adjusting:
 
--   **macOS:** on some Macs, the FTDI virtual COM port (VCP) driver's default settings make the data choppy. Newer Macs (mid-2015 and later) may not have this issue. See the [FTDI Driver Fix Guide for macOS](../../Troubleshooting/05-FTDI_Driver_Fix_Mac.md).
--   **Linux:** see the [FTDI Driver Fix for Linux](../../Troubleshooting/03-FTDI_Fix_Linux.md).
--   **Windows:** see the [Latency Settings Fix](../../Troubleshooting/04-FTDI_Fix_Windows.md#ii-latency-settings-fix) in the FTDI Driver Fix Guide for Windows.
+- **macOS:** on some Macs, the FTDI virtual COM port (VCP) driver's default settings make the data choppy. Newer Macs (mid-2015 and later) may not have this issue. See the [FTDI Driver Fix Guide for macOS](../../Troubleshooting/05-FTDI_Driver_Fix_Mac.md).
+- **Linux:** see the [FTDI Driver Fix for Linux](../../Troubleshooting/03-FTDI_Fix_Linux.md).
+- **Windows:** see the [Latency Settings Fix](../../Troubleshooting/04-FTDI_Fix_Windows.md#ii-latency-settings-fix) in the FTDI Driver Fix Guide for Windows.
