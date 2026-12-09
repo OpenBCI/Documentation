@@ -47,7 +47,9 @@ This guide will walk you through setting up your Cyton, connecting it to your co
 
 1.  **Charge your battery**
 
-    Fully charge the Lithium Polymer (LiPo) Battery, until the charger's indicator LED turns green. To do this, insert the battery's white plug into the matching slot on the USB charger, and connect the charger into a USB port. We recommend charging it for several hours, ideally overnight, before your first use.
+    Fully charge the Lithium Polymer (LiPo) Battery, until the charger's indicator LED turns green. To do this, insert the battery's white plug into the matching slot on the USB charger, and connect the charger into a USB port. We recommend charging it for several hours, ideally overnight, before your first use and between uses.
+
+    ![USB charger with its USB end and battery connector, and the LiPo battery charging with the red LED on](../../assets/GettingStartedImages/cyton_battery_charging.png)
 
 2.  **Place the battery and the case**
 
@@ -55,17 +57,22 @@ This guide will walk you through setting up your Cyton, connecting it to your co
 
     :::caution
     Cyton boards have specific input voltage ranges, printed on the back of the board next to the battery connector. Do not supply your board with voltages above this range, or you will damage your board's power supply. For this reason, we recommend that you always use the battery that came with your OpenBCI kit.
+
+    If you are using a non-OpenBCI battery holder (not recommended), please also check the polarity (red +/black -) BEFORE powering up your OpenBCI board. A reversed polarity will burn out your board.
     :::
 
-    :::important
-    **Important note:** If you are using a non-OpenBCI battery holder (not recommended), please check the polarity (red +/black -) BEFORE powering up your OpenBCI board. A reversed polarity will burn out your board.
-    :::
+    ![Connecting the battery, fitting the board in the bottom shell, and snapping on the top cover](../../assets/GettingStartedImages/cyton_case_assembly.png)
+
+    To assemble the case:
+
+    -   **Fit the board in the bottom shell:** with the battery already plugged in, place the board and battery into the bottom shell. The space for the battery is tight, but it fits. To orient the shell, look for its three holes: two vertical slots and one round hole. The two slots go on the sides, and the round hole goes closest to the electrode pins (headers). Once it's oriented this way, the side notches line up with the board.
+    -   **Snap on the top cover:** line up its cutouts with the board's components and press gently until it clicks into place. You shouldn't need to force it.
 
 3.  **Attach your electrodes**
 
-    For EEG electrodes, plug each electrode's connector onto the board's pins with the small silver latch facing up. The connectors are slightly wider on the silver side, so turning them all the same way lets them fit side by side.
+    Whatever electrodes you use (gold cup electrodes, snap electrode cables, or the touch-proof adapter), the end that goes to the board is the same: each electrode has its own single female connector that plugs onto one of the board's pins. Plug each connector onto a pin. The connectors are slightly wider on one side, so if they don't fit side by side, try turning them around to find the thinner side and line them up so they fit next to each other.
 
-    For EMG/ECG electrodes, plug the snap cables directly into the Cyton's pin headers, then snap the foam electrodes onto the other end of each cable.
+    ![Four electrode connectors side by side on the Cyton pins, and a close-up of a hand plugging a connector onto a pin](../../assets/GettingStartedImages/cyton_attach_electrodes.png)
 
     See the [**Connect yourself to OpenBCI**](#connect-yourself-to-openbci) section below for guides on where to place electrodes on the body and how to set up your reference electrodes for different biosensing setups.
 
@@ -73,12 +80,12 @@ This guide will walk you through setting up your Cyton, connecting it to your co
 
     Plug the OpenBCI USB Dongle into your computer (facing upwards!). You should see a very brief red LED blink, and then the blue LED (labeled gpio2 on the dongle) lights up and stays on.
 
-    **Note:** make sure your USB Dongle is switched to GPIO_6 and not RESET. The switch should be set closer to your computer, as shown on the back of the dongle in the picture below.
+    **Note:** make sure your USB Dongle is switched to GPIO_6 and not RESET, as shown on the back of the dongle in the picture below. The switch should be set closer to your computer.
 
     ![OpenBCI USB Dongle plugged into a computer, and its back with the switch set to GPIO_6](../../assets/GettingStartedImages/cyton_dongle_connected.png)
 
     :::caution Using Windows? Change the FTDI latency
-    The default FTDI latency is too large for EEG applications, making the incoming signal "choppy" and seem as if it's accumulating packets for about a full second before releasing them all at the same time into the serial stream. Now that the Dongle is plugged in, its COM port shows up on your computer, so you can change this setting. Follow the [Latency Settings Fix](../../Troubleshooting/04-FTDI_Fix_Windows.md#ii-latency-settings-fix) in the FTDI Driver Fix Guide for Windows.
+    The default FTDI latency is too large for ExG applications, making the incoming signal "choppy" and seem as if it's accumulating packets for about a full second before releasing them all at the same time into the serial stream. Now that the Dongle is plugged in, its COM port shows up on your computer, so you can change this setting. Follow the [Latency Settings Fix](../../Troubleshooting/04-FTDI_Fix_Windows.md#ii-latency-settings-fix) in the FTDI Driver Fix Guide for Windows.
     :::
 
 5.  **Power on your Cyton**
