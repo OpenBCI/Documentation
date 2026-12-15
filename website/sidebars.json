@@ -1,15 +1,10 @@
 {
   "docs": [
     {
-      "type": "category",
-      "label": "Welcome to OpenBCI",
-      "link": {
-        "type": "doc",
-        "id": "Welcome"
-      },
-      "items": ["Welcome"]
+      "type": "doc",
+      "id": "Welcome",
+      "label": "Welcome to OpenBCI"
     },
-
     {
       "type": "category",
       "label": "Getting Started",
@@ -18,49 +13,48 @@
         "id": "GettingStarted/GettingStartedLanding"
       },
       "items": [
-      "GettingStarted/GettingStartedLanding",
-      {
-        "type": "category",
-        "label": "Boards",
-        "link": {
-          "type": "generated-index"
+        {
+          "type": "category",
+          "label": "Boards",
+          "link": {
+            "type": "generated-index"
+          },
+          "items": [
+            "GettingStarted/Boards/CytonGS",
+            "GettingStarted/Boards/DaisyGS",
+            "GettingStarted/Boards/GanglionGS"
+          ]
         },
-        "items": [
-          "GettingStarted/Boards/CytonGS",
-          "GettingStarted/Boards/DaisyGS",
-          "GettingStarted/Boards/GanglionGS"
-        ]
-      },
-      {
-        "type": "category",
-        "label": "Biosensing Setups",
-        "link": {
-          "type": "generated-index"
+        {
+          "type": "category",
+          "label": "Biosensing Setups",
+          "link": {
+            "type": "generated-index"
+          },
+          "items": [
+            "GettingStarted/Biosensing-Setups/EEGSetup",
+            "GettingStarted/Biosensing-Setups/ECGSetup",
+            "GettingStarted/Biosensing-Setups/EMGSetup",
+            "GettingStarted/Biosensing-Setups/ExGSetup"
+          ]
         },
-        "items": [
-          "GettingStarted/Biosensing-Setups/EEGSetup",
-          "GettingStarted/Biosensing-Setups/ECGSetup",
-          "GettingStarted/Biosensing-Setups/EMGSetup",
-          "GettingStarted/Biosensing-Setups/ExGSetup"
-        ]
-      },
-      {
-        "type": "category",
-        "label": "Community",
-        "link": {
-          "type": "generated-index"
+        {
+          "type": "category",
+          "label": "Community",
+          "link": {
+            "type": "generated-index"
+          },
+          "items": ["GettingStarted/Community/Community"]
         },
-        "items": ["GettingStarted/Community/Community"]
-      },
-      {
-        "type": "category",
-        "label": "Documentation",
-        "link": {
-          "type": "generated-index"
-        },
-        "items": ["GettingStarted/Documentation/DocEdits"]
-      }
-    ]
+        {
+          "type": "category",
+          "label": "Documentation",
+          "link": {
+            "type": "generated-index"
+          },
+          "items": ["GettingStarted/Documentation/DocEdits"]
+        }
+      ]
     },
     {
       "type": "category",
@@ -70,16 +64,15 @@
         "id": "Cyton/CytonLanding"
       },
       "items": [
-      "Cyton/CytonLanding",
-      "Cyton/CytonSpecs",
-      "Cyton/CytonDataFormat",
-      "Cyton/CytonSDK",
-      "Cyton/CytonProgram",
-      "Cyton/CytonRadios",
-      "Cyton/CytonExternal",
-      "Cyton/CytonSDCard",
-      "Cyton/CytonRadioChannel"
-    ]
+        "Cyton/CytonSpecs",
+        "Cyton/CytonDataFormat",
+        "Cyton/CytonSDK",
+        "Cyton/CytonProgram",
+        "Cyton/CytonRadios",
+        "Cyton/CytonExternal",
+        "Cyton/CytonSDCard",
+        "Cyton/CytonRadioChannel"
+      ]
     },
     {
       "type": "category",
@@ -89,12 +82,11 @@
         "id": "Ganglion/GanglionLanding"
       },
       "items": [
-      "Ganglion/GanglionLanding",
-      "Ganglion/GanglionSpecs",
-      "Ganglion/GanglionDataFormat",
-      "Ganglion/GanglionSDK",
-      "Ganglion/GanglionProgram"
-    ]
+        "Ganglion/GanglionSpecs",
+        "Ganglion/GanglionDataFormat",
+        "Ganglion/GanglionSDK",
+        "Ganglion/GanglionProgram"
+      ]
     },
     {
       "type": "category",
@@ -104,29 +96,28 @@
         "id": "AddOns/AddOnLanding"
       },
       "items": [
-      "AddOns/AddOnLanding",
-      {
-        "type": "category",
-        "label": "Headwear",
-        "link": {
-          "type": "generated-index"
+        {
+          "type": "category",
+          "label": "Headwear",
+          "link": {
+            "type": "generated-index"
+          },
+          "items": [
+            "AddOns/Headwear/MarkIV",
+            "AddOns/Headwear/HeadBand",
+            "AddOns/Headwear/ElectrodeCap",
+            "AddOns/Headwear/GelfreeElectrodeCap"
+          ]
         },
-        "items": [
-          "AddOns/Headwear/MarkIV",
-          "AddOns/Headwear/HeadBand",
-          "AddOns/Headwear/ElectrodeCap",
-          "AddOns/Headwear/GelfreeElectrodeCap"
-        ]
-      },
-      {
-        "type": "category",
-        "label": "Electrodes",
-        "link": {
-          "type": "generated-index"
-        },
-        "items": ["AddOns/Electrodes/ElectrodesLanding"]
-      }
-    ]
+        {
+          "type": "category",
+          "label": "Electrodes",
+          "link": {
+            "type": "generated-index"
+          },
+          "items": ["AddOns/Electrodes/ElectrodesLanding"]
+        }
+      ]
     },
     {
       "type": "category",
@@ -136,32 +127,31 @@
         "id": "ThirdParty/ThirdPartyLanding"
       },
       "items": [
-      "ThirdParty/ThirdPartyLanding",
-      {
-        "type": "category",
-        "label": "EmotiBit",
-        "link": {
-          "type": "generated-index"
+        {
+          "type": "category",
+          "label": "EmotiBit",
+          "link": {
+            "type": "generated-index"
+          },
+          "items": ["ThirdParty/EmotiBit/EmotiBit_Guide"]
         },
-        "items": ["ThirdParty/EmotiBit/EmotiBit_Guide"]
-      },
-      {
-        "type": "category",
-        "label": "cEEGrid Kit",
-        "link": {
-          "type": "generated-index"
+        {
+          "type": "category",
+          "label": "cEEGrid Kit",
+          "link": {
+            "type": "generated-index"
+          },
+          "items": ["ThirdParty/cEEGrid_Kit/cEEGrid_Kit"]
         },
-        "items": ["ThirdParty/cEEGrid_Kit/cEEGrid_Kit"]
-      },
-      {
-        "type": "category",
-        "label": "Pulse Sensor",
-        "link": {
-          "type": "generated-index"
-        },
-        "items": ["ThirdParty/Pulse_Sensor/Pulse_Sensor_Landing"]
-      }
-    ]
+        {
+          "type": "category",
+          "label": "Pulse Sensor",
+          "link": {
+            "type": "generated-index"
+          },
+          "items": ["ThirdParty/Pulse_Sensor/Pulse_Sensor_Landing"]
+        }
+      ]
     },
     {
       "type": "category",
@@ -171,36 +161,35 @@
         "id": "Software/SoftwareLanding"
       },
       "items": [
-      "Software/SoftwareLanding",
-      {
-        "type": "category",
-        "label": "Developed By OpenBCI",
-        "link": {
-          "type": "generated-index"
+        {
+          "type": "category",
+          "label": "Developed By OpenBCI",
+          "link": {
+            "type": "generated-index"
+          },
+          "items": [
+            "Software/OpenBCISoftware/GUIDocs",
+            "Software/OpenBCISoftware/GUIWidgets",
+            "Software/OpenBCISoftware/NeuroFly_Toolkit"
+          ]
         },
-        "items": [
-          "Software/OpenBCISoftware/GUIDocs",
-          "Software/OpenBCISoftware/GUIWidgets",
-          "Software/OpenBCISoftware/NeuroFly_Toolkit"
-        ]
-      },
-      {
-        "type": "category",
-        "label": "Compatible Third Party Software",
-        "link": {
-          "type": "generated-index"
-        },
-        "items": [
-          "Software/CompatibleThirdPartySoftware/Matlab",
-          "Software/CompatibleThirdPartySoftware/Neuromore",
-          "Software/CompatibleThirdPartySoftware/OpenVibe",
-          "Software/CompatibleThirdPartySoftware/LSL",
-          "Software/CompatibleThirdPartySoftware/BrainBay",
-          "Software/CompatibleThirdPartySoftware/BioEra",
-          "Software/CompatibleThirdPartySoftware/VirtualBox"
-        ]
-      }
-    ]
+        {
+          "type": "category",
+          "label": "Compatible Third Party Software",
+          "link": {
+            "type": "generated-index"
+          },
+          "items": [
+            "Software/CompatibleThirdPartySoftware/Matlab",
+            "Software/CompatibleThirdPartySoftware/Neuromore",
+            "Software/CompatibleThirdPartySoftware/OpenVibe",
+            "Software/CompatibleThirdPartySoftware/LSL",
+            "Software/CompatibleThirdPartySoftware/BrainBay",
+            "Software/CompatibleThirdPartySoftware/BioEra",
+            "Software/CompatibleThirdPartySoftware/VirtualBox"
+          ]
+        }
+      ]
     },
     {
       "type": "category",
@@ -210,11 +199,10 @@
         "id": "ForDevelopers/ForDevelopersLanding"
       },
       "items": [
-      "ForDevelopers/ForDevelopersLanding",
-      "ForDevelopers/SoftwareDevelopment",
-      "ForDevelopers/FirmwareDevelopment",
-      "ForDevelopers/HardwareDevelopment"
-    ]
+        "ForDevelopers/SoftwareDevelopment",
+        "ForDevelopers/FirmwareDevelopment",
+        "ForDevelopers/HardwareDevelopment"
+      ]
     },
     {
       "type": "category",
@@ -224,40 +212,39 @@
         "id": "Deprecated/DeprecatedLanding"
       },
       "items": [
-      "Deprecated/DeprecatedLanding",
-      "Deprecated/SpiderclawDep",
-      "Deprecated/8bitBoardDep",
-      "Deprecated/UltracortexMark1Dep",
-      "Deprecated/UltracortexMark2Dep",
-      "Deprecated/UltracortexMark2Dep",
-      "Deprecated/UltracortexMark3_NovaDep",
-      "Deprecated/MarkIII",
-      "Deprecated/Python",
-      "Deprecated/Hub",
-      "Deprecated/MyoCyton",
-      "Deprecated/MyoGanglion",
-      "Deprecated/MyoWareCyton",
-      "Deprecated/FTDI_Fix_Mac_Deprecated",
-      "Deprecated/MotorImagery",
-      "Deprecated/DeprecatedCytonProgram",
-      "Deprecated/DeprecatedDongleProgramming",
-      "Deprecated/DeprecatedDryode",
-      "Deprecated/DeprecatedThinkPulse",
-      {
-        "type": "category",
-        "label": "WiFi Shield",
-        "link": {
-          "type": "generated-index"
-        },
-        "items": [
-          "Deprecated/WiFiShield/WiFiLanding",
-          "Deprecated/WiFiShield/WiFiProgram",
-          "Deprecated/WiFiShield/WiFiAPI",
-          "Deprecated/WiFiShield/WiFiSDK",
-          "Deprecated/WiFiShield/WiFiGS"
-        ]
-      }
-    ]
+        "Deprecated/SpiderclawDep",
+        "Deprecated/8bitBoardDep",
+        "Deprecated/UltracortexMark1Dep",
+        "Deprecated/UltracortexMark2Dep",
+        "Deprecated/UltracortexMark2Dep",
+        "Deprecated/UltracortexMark3_NovaDep",
+        "Deprecated/MarkIII",
+        "Deprecated/Python",
+        "Deprecated/Hub",
+        "Deprecated/MyoCyton",
+        "Deprecated/MyoGanglion",
+        "Deprecated/MyoWareCyton",
+        "Deprecated/FTDI_Fix_Mac_Deprecated",
+        "Deprecated/MotorImagery",
+        "Deprecated/DeprecatedCytonProgram",
+        "Deprecated/DeprecatedDongleProgramming",
+        "Deprecated/DeprecatedDryode",
+        "Deprecated/DeprecatedThinkPulse",
+        {
+          "type": "category",
+          "label": "WiFi Shield",
+          "link": {
+            "type": "generated-index"
+          },
+          "items": [
+            "Deprecated/WiFiShield/WiFiLanding",
+            "Deprecated/WiFiShield/WiFiProgram",
+            "Deprecated/WiFiShield/WiFiAPI",
+            "Deprecated/WiFiShield/WiFiSDK",
+            "Deprecated/WiFiShield/WiFiGS"
+          ]
+        }
+      ]
     },
     {
       "type": "category",
@@ -267,14 +254,13 @@
         "id": "Troubleshooting/TroubleshootingLanding"
       },
       "items": [
-      "Troubleshooting/TroubleshootingLanding",
-      "Troubleshooting/minimizingNoise",
-      "Troubleshooting/GUI_Troubleshooting",
-      "Troubleshooting/FTDI_Fix_Linux",
-      "Troubleshooting/FTDI_Fix_Windows",
-      "Troubleshooting/MacOSGanglionBLEWorkaround",
-      "Troubleshooting/ResetButtonPress"
-    ]
+        "Troubleshooting/minimizingNoise",
+        "Troubleshooting/GUI_Troubleshooting",
+        "Troubleshooting/FTDI_Fix_Linux",
+        "Troubleshooting/FTDI_Fix_Windows",
+        "Troubleshooting/MacOSGanglionBLEWorkaround",
+        "Troubleshooting/ResetButtonPress"
+      ]
     },
     {
       "type": "category",
@@ -284,52 +270,51 @@
         "id": "Examples/ExamplesLanding"
       },
       "items": [
-      "Examples/ExamplesLanding",
-      {
-        "type": "category",
-        "label": "Experiments",
-        "link": {
-          "type": "generated-index"
+        {
+          "type": "category",
+          "label": "Experiments",
+          "link": {
+            "type": "generated-index"
+          },
+          "items": ["Examples/VideoExperiment"]
         },
-        "items": ["Examples/VideoExperiment"]
-      },
-      {
-        "type": "category",
-        "label": "Community Page Projects",
-        "link": {
-          "type": "generated-index"
+        {
+          "type": "category",
+          "label": "Community Page Projects",
+          "link": {
+            "type": "generated-index"
+          },
+          "items": ["Examples/CommunityPageProjects"]
         },
-        "items": ["Examples/CommunityPageProjects"]
-      },
-      {
-        "type": "category",
-        "label": "EMG Projects and Tutorials",
-        "link": {
-          "type": "generated-index"
+        {
+          "type": "category",
+          "label": "EMG Projects and Tutorials",
+          "link": {
+            "type": "generated-index"
+          },
+          "items": [
+            "Examples/EMGProjects/EMGscrolling",
+            "Examples/EMGProjects/EMGmusic",
+            "Examples/EMGProjects/EMGslideshow",
+            "Examples/EMGProjects/EMG_LED",
+            "Examples/EMGProjects/EMG_Chrome_Dino_Game",
+            "Examples/EMGProjects/EMG_Tetris",
+            "Examples/EMGProjects/EMGpiano"
+          ]
         },
-        "items": [
-          "Examples/EMGProjects/EMGscrolling",
-          "Examples/EMGProjects/EMGmusic",
-          "Examples/EMGProjects/EMGslideshow",
-          "Examples/EMGProjects/EMG_LED",
-          "Examples/EMGProjects/EMG_Chrome_Dino_Game",
-          "Examples/EMGProjects/EMG_Tetris",
-          "Examples/EMGProjects/EMGpiano"
-        ]
-      },
-      {
-        "type": "category",
-        "label": "EEG Projects and Tutorials",
-        "link": {
-          "type": "generated-index"
-        },
-        "items": [
-          "Examples/EEGProjects/FocusArduino",
-          "Examples/EEGProjects/EEGMotorControl",
-          "Examples/EEGProjects/SSVEPFlickerImaginedSpeech"
-        ]
-      }
-    ]
+        {
+          "type": "category",
+          "label": "EEG Projects and Tutorials",
+          "link": {
+            "type": "generated-index"
+          },
+          "items": [
+            "Examples/EEGProjects/FocusArduino",
+            "Examples/EEGProjects/EEGMotorControl",
+            "Examples/EEGProjects/SSVEPFlickerImaginedSpeech"
+          ]
+        }
+      ]
     },
     {
       "type": "category",
@@ -339,14 +324,13 @@
         "id": "FAQ/FAQLanding"
       },
       "items": [
-      "FAQ/FAQLanding",
-      "FAQ/GenFAQ",
-      "FAQ/HowProductsGoTogether",
-      "FAQ/HardFAQ",
-      "FAQ/PaymentFAQ",
-      "FAQ/ShippingFAQ",
-      "FAQ/DocsUpdate"
-    ]
+        "FAQ/GenFAQ",
+        "FAQ/HowProductsGoTogether",
+        "FAQ/HardFAQ",
+        "FAQ/PaymentFAQ",
+        "FAQ/ShippingFAQ",
+        "FAQ/DocsUpdate"
+      ]
     },
     {
       "type": "category",
@@ -355,13 +339,13 @@
         "type": "generated-index"
       },
       "items": [
-      "Policies/Cookie",
-      "Policies/Privacy",
-      "Policies/Returns",
-      "Policies/Liability",
-      "Policies/Conduct",
-      "Policies/FCOI"
+        "Policies/Cookie",
+        "Policies/Privacy",
+        "Policies/Returns",
+        "Policies/Liability",
+        "Policies/Conduct",
+        "Policies/FCOI"
       ]
     }
   ]
-  }
+}

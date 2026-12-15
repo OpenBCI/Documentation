@@ -16,6 +16,24 @@ If you'd like to make a minor change to our docs, such as updating a hyperlink o
 4. Click on **Propose changes**. 
 5. Done. Your changes will be reviewed by our admins!
 
+## Adding a Sidebar Category
+
+Sidebar categories are defined in `website/sidebars.json`. Giving a category a `link` makes its label and its breadcrumb clickable.
+
+- To link a category to an existing landing page, use `"link": { "type": "doc", "id": "<doc id>" }`. **Do not also list that doc in `items`.** Docusaurus does not dedupe, so the page would appear twice in the sidebar.
+- If the category has no landing page, use `"link": { "type": "generated-index" }`. Docusaurus creates a simple index page for it.
+
+```json
+{
+  "type": "category",
+  "label": "Cyton Board",
+  "link": { "type": "doc", "id": "Cyton/CytonLanding" },
+  "items": ["Cyton/CytonSpecs", "Cyton/CytonDataFormat"]
+}
+```
+
+Run `npm run check:sidebar` from the `website` folder to catch duplicates. It also runs on every pull request.
+
 ## Major Changes
 
 If you'd like to make a major change, such as adding a new document, follow the steps on our [Docs Wiki](https://github.com/OpenBCI/Documentation/wiki/Making-Changes-to-OpenBCI-Documentation). 
