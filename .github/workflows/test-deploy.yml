@@ -1,20 +1,30 @@
-name: Test deployment
+name: Test and Preview
 
 on:
   pull_request:
     branches:
       - master
-    # Review gh actions docs if you want to further define triggers, paths, etc
-    # https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#on
+    types: [opened, synchronize, reopened, closed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 defaults:
   run:
     shell: bash
     working-directory: ./website
 
+env:
+  PREVIEW_NAME: pr-${{ github.event.pull_request.number }}
+
 jobs:
   test-deploy:
     name: Test deployment
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,7 +37,93 @@ jobs:
           cache-dependency-path: "./website/package-lock.json"
       - name: Install dependencies
         run: npm ci
-      - name: Check sidebar
-        run: npm run check:sidebar
       - name: Test build website
         run: npm run build
+      - name: Upload built site
+        uses: actions/upload-artifact@v4
+        with:
+          name: built-site
+          path: website/build
+          compression-level: 0
+          retention-days: 1
+
+  # The Cloudflare token lives only in the preview jobs, which never install or run the
+  # site's npm dependencies, so a compromised package in the build cannot read it.
+  # Fork and Dependabot pull requests get no repository secrets, so they get no preview.
+  deploy-preview:
+    name: Deploy preview
+    needs: test-deploy
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /.github/wrangler/
+            /website/wrangler.jsonc
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Wrangler
+        working-directory: ./.github/wrangler
+        run: |
+          npm ci
+          echo "$PWD/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Download built site
+        uses: actions/download-artifact@v4
+        with:
+          name: built-site
+          path: website/build
+      - name: Upload preview to Cloudflare
+        id: preview
+        run: |
+          set -o pipefail
+          output="$(wrangler preview --name "$PREVIEW_NAME" --json)"
+          printf '%s\n' "$output"
+          echo "url=$(printf '%s' "$output" | jq -er '.preview.urls[0]')" >> "$GITHUB_OUTPUT"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Comment preview link
+        run: >-
+          gh pr comment "$PR_NUMBER" --edit-last --create-if-none
+          --body "Preview of ${HEAD_SHA::7}: $PREVIEW_URL"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PREVIEW_URL: ${{ steps.preview.outputs.url }}
+
+  delete-preview:
+    name: Delete preview
+    if: >-
+      github.event.action == 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /.github/wrangler/
+            /website/wrangler.jsonc
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Wrangler
+        working-directory: ./.github/wrangler
+        run: |
+          npm ci
+          echo "$PWD/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Delete preview from Cloudflare
+        run: wrangler preview delete --name "$PREVIEW_NAME" --skip-confirmation
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

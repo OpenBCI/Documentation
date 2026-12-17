@@ -1,0 +1,7 @@
+{
+  "name": "openbci-documentation-preview-tools",
+  "private": true,
+  "devDependencies": {
+    "wrangler": "4.175.0"
+  }
+}
