@@ -40,13 +40,11 @@
         },
         {
           "type": "doc",
-          "id": "GettingStarted/Community/Community",
-          "label": "Community"
+          "id": "GettingStarted/Community/Community"
         },
         {
           "type": "doc",
-          "id": "GettingStarted/Documentation/DocEdits",
-          "label": "Documentation"
+          "id": "GettingStarted/Documentation/DocEdits"
         }
       ]
     },
@@ -105,8 +103,7 @@
         },
         {
           "type": "doc",
-          "id": "AddOns/Electrodes/ElectrodesLanding",
-          "label": "Electrodes"
+          "id": "AddOns/Electrodes/ElectrodesLanding"
         }
       ]
     },
@@ -120,18 +117,15 @@
       "items": [
         {
           "type": "doc",
-          "id": "ThirdParty/EmotiBit/EmotiBit_Guide",
-          "label": "EmotiBit"
+          "id": "ThirdParty/EmotiBit/EmotiBit_Guide"
         },
         {
           "type": "doc",
-          "id": "ThirdParty/cEEGrid_Kit/cEEGrid_Kit",
-          "label": "cEEGrid Kit"
+          "id": "ThirdParty/cEEGrid_Kit/cEEGrid_Kit"
         },
         {
           "type": "doc",
-          "id": "ThirdParty/Pulse_Sensor/Pulse_Sensor_Landing",
-          "label": "Pulse Sensor"
+          "id": "ThirdParty/Pulse_Sensor/Pulse_Sensor_Landing"
         }
       ]
     },
@@ -253,13 +247,11 @@
       "items": [
         {
           "type": "doc",
-          "id": "Examples/VideoExperiment",
-          "label": "Experiments"
+          "id": "Examples/VideoExperiment"
         },
         {
           "type": "doc",
-          "id": "Examples/CommunityPageProjects",
-          "label": "Community Page Projects"
+          "id": "Examples/CommunityPageProjects"
         },
         {
           "type": "category",
