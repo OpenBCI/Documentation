@@ -37,6 +37,8 @@ jobs:
           cache-dependency-path: "./website/package-lock.json"
       - name: Install dependencies
         run: npm ci
+      - name: Check sidebar
+        run: npm run check:sidebar
       - name: Test build website
         run: npm run build
       - name: Upload built site
@@ -86,7 +88,8 @@ jobs:
           set -o pipefail
           output="$(wrangler preview --name "$PREVIEW_NAME" --json)"
           printf '%s\n' "$output"
-          echo "url=$(printf '%s' "$output" | jq -er '.preview.urls[0]')" >> "$GITHUB_OUTPUT"
+          preview_url="$(printf '%s' "$output" | jq -er '.preview.urls[0]')"
+          echo "url=$preview_url" >> "$GITHUB_OUTPUT"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
