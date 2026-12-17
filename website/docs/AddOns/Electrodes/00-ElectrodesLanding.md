@@ -17,7 +17,7 @@ Gold cup electrodes are the standard for high-quality, clinical-grade biopotenti
 
 ![Gold Cup Electrodes](../../assets/ElectrodesImages/Gold_cup_electrode.png)
 
-**Usage:** Fill the cup entirely with conductive paste, place it firmly on the scrubbed skin site, and secure it with medical tape to prevent movement artifacts. You can refer to our dedicated [guide for EEG Setup](../../GettingStarted/Biosensing-Setups/EEGSetup/) for more information on how to use them.
+**Usage:** Fill the cup entirely with conductive paste, place it firmly on the scrubbed skin site, and secure it with medical tape to prevent movement artifacts. You can refer to our dedicated [guide for EEG Setup](../../GettingStarted/Biosensing-Setups/01-EEG-Setup.md) for more information on how to use them.
 
 ### Dry EEG Comb Electrodes
 
