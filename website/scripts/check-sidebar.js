@@ -1,38 +1,37 @@
-// Fails if a sidebar category links to a doc AND also lists that doc in its items.
-// Docusaurus does not dedupe, so the doc would show twice in the sidebar.
-// Run with: npm run check:sidebar
-
 const sidebars = require("../sidebars.json");
 
-const errors = [];
+const placesByDocId = new Map();
+
+const record = (docId, place) => {
+  if (!placesByDocId.has(docId)) placesByDocId.set(docId, []);
+  placesByDocId.get(docId).push(place);
+};
 
 const walk = (items, trail) => {
   for (const item of items) {
-    if (typeof item !== "object" || item.type !== "category") continue;
-
-    const path = [...trail, item.label];
-    const linkedId = item.link && item.link.type === "doc" ? item.link.id : null;
-
-    if (linkedId) {
-      const duplicated = item.items.some(
-        (child) => child === linkedId || (child.type === "doc" && child.id === linkedId)
-      );
-      if (duplicated) {
-        errors.push(
-          `"${path.join(" > ")}" links to "${linkedId}" and also lists it in items. ` +
-            `Remove "${linkedId}" from items.`
-        );
+    const where = trail.join(" > ");
+    if (typeof item === "string") {
+      record(item, where);
+    } else if (item.type === "doc") {
+      record(item.id, where);
+    } else if (item.type === "category") {
+      const path = [...trail, item.label];
+      if (item.link?.type === "doc") {
+        record(item.link.id, `${path.join(" > ")} (category link)`);
       }
+      walk(item.items, path);
     }
-
-    walk(item.items, path);
   }
 };
 
 Object.entries(sidebars).forEach(([name, items]) => walk(items, [name]));
 
+const errors = [...placesByDocId]
+  .filter(([, places]) => places.length > 1)
+  .map(([docId, places]) => `"${docId}" appears ${places.length} times: ${places.join("; ")}`);
+
 if (errors.length > 0) {
-  console.error("Sidebar check failed:\n- " + errors.join("\n- "));
+  console.error("Sidebar check failed. Each doc may appear only once:\n- " + errors.join("\n- "));
   process.exit(1);
 }
 console.log("Sidebar check passed.");

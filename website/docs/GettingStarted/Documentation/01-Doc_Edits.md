@@ -22,6 +22,7 @@ Sidebar categories are defined in `website/sidebars.json`. Giving a category a `
 
 - To link a category to an existing landing page, use `"link": { "type": "doc", "id": "<doc id>" }`. **Do not also list that doc in `items`.** Docusaurus does not dedupe, so the page would appear twice in the sidebar.
 - If the category has no landing page, use `"link": { "type": "generated-index" }`. Docusaurus creates a simple index page for it.
+- If a group would hold only one page, don't make it a category. Add the page as a doc item with a `label`, for example `{ "type": "doc", "id": "AddOns/Electrodes/ElectrodesLanding", "label": "Electrodes" }`.
 
 ```json
 {

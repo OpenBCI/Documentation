@@ -39,20 +39,14 @@
           ]
         },
         {
-          "type": "category",
-          "label": "Community",
-          "link": {
-            "type": "generated-index"
-          },
-          "items": ["GettingStarted/Community/Community"]
+          "type": "doc",
+          "id": "GettingStarted/Community/Community",
+          "label": "Community"
         },
         {
-          "type": "category",
-          "label": "Documentation",
-          "link": {
-            "type": "generated-index"
-          },
-          "items": ["GettingStarted/Documentation/DocEdits"]
+          "type": "doc",
+          "id": "GettingStarted/Documentation/DocEdits",
+          "label": "Documentation"
         }
       ]
     },
@@ -110,12 +104,9 @@
           ]
         },
         {
-          "type": "category",
-          "label": "Electrodes",
-          "link": {
-            "type": "generated-index"
-          },
-          "items": ["AddOns/Electrodes/ElectrodesLanding"]
+          "type": "doc",
+          "id": "AddOns/Electrodes/ElectrodesLanding",
+          "label": "Electrodes"
         }
       ]
     },
@@ -128,28 +119,19 @@
       },
       "items": [
         {
-          "type": "category",
-          "label": "EmotiBit",
-          "link": {
-            "type": "generated-index"
-          },
-          "items": ["ThirdParty/EmotiBit/EmotiBit_Guide"]
+          "type": "doc",
+          "id": "ThirdParty/EmotiBit/EmotiBit_Guide",
+          "label": "EmotiBit"
         },
         {
-          "type": "category",
-          "label": "cEEGrid Kit",
-          "link": {
-            "type": "generated-index"
-          },
-          "items": ["ThirdParty/cEEGrid_Kit/cEEGrid_Kit"]
+          "type": "doc",
+          "id": "ThirdParty/cEEGrid_Kit/cEEGrid_Kit",
+          "label": "cEEGrid Kit"
         },
         {
-          "type": "category",
-          "label": "Pulse Sensor",
-          "link": {
-            "type": "generated-index"
-          },
-          "items": ["ThirdParty/Pulse_Sensor/Pulse_Sensor_Landing"]
+          "type": "doc",
+          "id": "ThirdParty/Pulse_Sensor/Pulse_Sensor_Landing",
+          "label": "Pulse Sensor"
         }
       ]
     },
@@ -271,20 +253,14 @@
       },
       "items": [
         {
-          "type": "category",
-          "label": "Experiments",
-          "link": {
-            "type": "generated-index"
-          },
-          "items": ["Examples/VideoExperiment"]
+          "type": "doc",
+          "id": "Examples/VideoExperiment",
+          "label": "Experiments"
         },
         {
-          "type": "category",
-          "label": "Community Page Projects",
-          "link": {
-            "type": "generated-index"
-          },
-          "items": ["Examples/CommunityPageProjects"]
+          "type": "doc",
+          "id": "Examples/CommunityPageProjects",
+          "label": "Community Page Projects"
         },
         {
           "type": "category",
