@@ -1,10 +1,9 @@
 {
-  // Cloudflare Workers config: serves the built Docusaurus site as static assets.
-  // Production: `npx wrangler deploy`. Branch previews: `npx wrangler preview`.
+  "name": "openbci-documentation",
   "compatibility_date": "2026-12-15",
   "assets": {
     "directory": "./build"
   },
-  // Required for `wrangler preview`. Empty = previews use the same settings as production.
+  // `wrangler preview` refuses to run without this block, even when it is empty.
   "previews": {}
 }
