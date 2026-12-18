@@ -2,6 +2,8 @@
 id: CytonSDCard
 title: Using SD Card with Cyton and CytonDaisy Board
 ---
+import Admonition from '@theme/Admonition';
+
 ## Overview
 
 There are many situations where logging biometric data to local storage may be desirable. You may be doing a sleep study, or out on the road with your OpenBCI, and the wireless connection to a PC may be tenuous. The amount of data you are producing may require more bandwidth than the BLE connection can handle. This tutorial will cover the basics of adding an SD card for local storage to OpenBCI, how the data is formatted on the card, and how to retrieve the data after you've logged it. 
@@ -32,18 +34,25 @@ Cards that the OpenBCI team has recorded to successfully, once formatted as desc
 
 ### Formatting
 
-:::info The partition scheme matters, not only the format
+<Admonition type="info" title="The partition scheme matters, not only the format" className="sd-card-rule">
+
 The Cyton can only write to a card that is **FAT32** **and** uses the **MBR** partition scheme.
+
+If the card is FAT32 but uses **GPT**, the Cyton does not create any file, and you lose the data from that session.
+
+The Windows **Format** option and the **SD Card Formatter** from the SD Association can format a card as FAT32, but they **do not change the partition scheme**. A GPT card stays GPT. Use the steps below instead.
+
+<details>
+<summary>What do FAT32, MBR and GPT mean?</summary>
 
 - **FAT32** is the *file system*: how files are stored on the card.
 - **MBR** (Master Boot Record) is the *partition scheme*: how the card is divided into sections. The other common scheme is **GPT** (GUID Partition Table), sometimes shown as "GUID Partition Map".
 
-If the card is FAT32 but uses **GPT**, the Cyton does not create any file, and you lose the data from that session.
-
 New cards usually come from the factory as MBR + FAT32. A card can end up as GPT after it has been formatted on a computer.
 
-The Windows **Format** option and the **SD Card Formatter** from the SD Association can format a card as FAT32, but they **do not change the partition scheme**. A GPT card stays GPT. Use the steps below instead.
-:::
+</details>
+
+</Admonition>
 
 All files that OpenBCI boards create are saved in the root of the card. You don't need to create any folders.
 
@@ -101,7 +110,7 @@ After `create partition primary`, Windows may open a window asking you to format
 
 **3. Check the result**
 
-Back in the terminal, replace `N` with the same disk number and run:
+Back in the terminal (these commands only work in PowerShell), replace `N` with the same disk number and run:
 
 ```
 Get-Disk -Number N | Format-List PartitionStyle
@@ -184,7 +193,7 @@ In order to write OpenBCI data to the SD card in a timely fashion, we are using 
 
 ```
 
-The OpenBCI Processing sketch allows for selecting recording blocks from 'A' to 'L'. The small 'a' block allocation is for testing. You can use it if you like. Make sure the card is installed correctly on the OpenBCI board before you send the command to create the file. If you don't have the card installed, all is not lost! The program will hang until a valid card is installed and the file created. One of the nice things about writing the data in blocks is that once the block is written, it is on the card. In other words, if you create a file that allocates 30 minutes of record time and then stop your recording after only 15 minutes (by resetting the uC, or powering down the board, or pulling out the card) all of the data that was written will still be on the card!
+In the OpenBCI GUI, the "Write to SD Card?" dropdown selects the maximum file length (blocks 'A' to 'L'). The small 'a' block allocation is for testing. You can use it if you like. Make sure the card is installed correctly on the OpenBCI board before you send the command to create the file. If you don't have the card installed, all is not lost! The program will hang until a valid card is installed and the file created. One of the nice things about writing the data in blocks is that once the block is written, it is on the card. In other words, if you create a file that allocates 30 minutes of record time and then stop your recording after only 15 minutes (by resetting the uC, or powering down the board, or pulling out the card) all of the data that was written will still be on the card!
 
 ### OpenBCI Formatting
 
@@ -242,9 +251,13 @@ The saved file also contains meta-data at the beginning and end. Lines of text s
 
 ```
 
-The OpenBCI Processing Sketch has the functionality to read and convert these hexadecimal files to 'normal' data files.
+The OpenBCI GUI reads these hexadecimal files directly. See [Loading SD Card files for Playback using OpenBCI GUI](#loading-sd-card-files-for-playback-using-openbci-gui).
 
-### Converting Hex files in OpenBCI GUI
+### Converting Hex files in OpenBCI GUI (Deprecated)
+
+:::caution Deprecated
+This section only applies to OpenBCI GUI v4.2.0 and earlier. GUI v5 loads SD card files directly, so no conversion is needed. See [Loading SD Card files for Playback using OpenBCI GUI](#loading-sd-card-files-for-playback-using-openbci-gui).
+:::
 
 <details>
 
