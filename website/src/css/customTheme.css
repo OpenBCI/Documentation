@@ -30,6 +30,22 @@ html[data-theme='dark'] {
   --ra-admonition-color: #000;
 }
 
+/* :::note admonition: tinted background and darker border so the box is
+   distinguishable from the page (border >= 3:1 against white). */
+html:not([data-theme='dark']) .alert.alert--secondary {
+  --ifm-alert-background-color: #eceef1;
+  --ifm-alert-border-color: #6b6c70;
+}
+
+/* Emphasized info callout (SD card partition rule). Border is >= 4.5:1
+   against white. Scoped by className so other :::info boxes are unchanged. */
+.alert.sd-card-rule {
+  --ifm-alert-background-color: #e1f3fa;
+  --ifm-alert-border-color: #0b7fa8;
+  --ifm-alert-border-left-width: 8px;
+  border-left-width: 8px;
+}
+
 .navbar__toggle {
   color: white !important;
 }

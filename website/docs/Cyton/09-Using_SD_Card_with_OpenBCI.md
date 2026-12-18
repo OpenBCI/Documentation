@@ -2,6 +2,8 @@
 id: CytonSDCard
 title: Using SD Card with Cyton and CytonDaisy Board
 ---
+import Admonition from '@theme/Admonition';
+
 ## Overview
 
 There are many situations where logging biometric data to local storage may be desirable. You may be doing a sleep study, or out on the road with your OpenBCI, and the wireless connection to a PC may be tenuous. The amount of data you are producing may require more bandwidth than the BLE connection can handle. This tutorial will cover the basics of adding an SD card for local storage to OpenBCI, how the data is formatted on the card, and how to retrieve the data after you've logged it. 
@@ -14,39 +16,164 @@ The data saved to SD card is sampled at 250 Hz, even if you use a CytonDaisy 16-
 ![SD_Class](../assets/CytonImages/SDclass.jpg)
 ![SD_Cards](../assets/CytonImages/MicroSDcards.jpg)
 
-First thing to know is that low-cost cards and slow speed cards are **not** recommended. When shopping for SD cards, make sure to look for high quality (Scan Disk, eg) and high speed (class 10 minimum). Look for the symbols to the right to know you are getting the right kind of card. You will also want to look for a card that has 8 or 16 GB of storage.  OpenBCI will generate about 1 mega bye of data per minute when it is recording 8 channels at the default rate of 250Hz. That's a lot of data!
+Low-cost and slow cards are **not** recommended. OpenBCI generates about 1 megabyte of data per minute when recording 8 channels at the default rate of 250 Hz, so the card needs to keep up.
 
-We've used these two cards in the OpenBCI lab, and they both work great.
+When shopping for a card, look for:
 
-**2024 Update**
+| Feature | What to look for |
+|---|---|
+| Type | **microSDHC** (the "HC" logo). Most microSD cards come with an adapter to full-size SD. |
+| Capacity | **32 GB or smaller**. Larger cards (64 GB and up) are microSDXC: they usually come formatted as exFAT, and Windows can't format them as FAT32 with its built-in tools. |
+| Speed | **Class 10** (a "C" with a 10 inside) or **U1/U3** |
+| Brand | A well-known brand such as **SanDisk**. People have reported issues with _Transcend_ and _Samsung_ Class 10 cards. |
 
-We recommend this newer [16GB SanDisk microsd card](https://www.amazon.com/gp/product/B07CV344WJ/ref=ppx_yo_dt_b_search_asin_image?ie=UTF8&psc=1).
+Cards that the OpenBCI team has recorded to successfully, once formatted as described below:
 
-People have reported issues with _Transcend_ and _Samsung_ Class 10 cards.
+- SanDisk Ultra 32 GB microSDHC
+- SanDisk Edge 16 GB microSDHC
 
 ### Formatting
 
-:::info Important
-If you are using a new card, or one that you've had around, you MUST format it to FAT32 or FAT. We recommend a card that stores no more than 16GB.
+<Admonition type="info" title="The partition scheme matters, not only the format" className="sd-card-rule">
 
-We've found that the most successful formatting method is one that overwrites the card, not just 'erasing' it which can leave old data intact. The Mac OS provides this option in the Disk Utility. Click the Erase tab, open Security Options, and slide the slider to the 'single pass of zeros' option. There are more comprehensive secure erase options, but they take longer.
+The Cyton can only write to a card that is **FAT32** **and** uses the **MBR** partition scheme.
 
-In our experience, it's best not to have any sort of file structure on the SD card. All files that OpenBCI boards create will be saved in the root.
+If the card is FAT32 but uses **GPT**, the Cyton does not create any file, and you lose the data from that session.
+
+The Windows **Format** option and the **SD Card Formatter** from the SD Association can format a card as FAT32, but they **do not change the partition scheme**. A GPT card stays GPT. Use the steps below instead.
+
+<details>
+<summary>What do FAT32, MBR and GPT mean?</summary>
+
+- **FAT32** is the *file system*: how files are stored on the card.
+- **MBR** (Master Boot Record) is the *partition scheme*: how the card is divided into sections. The other common scheme is **GPT** (GUID Partition Table), sometimes shown as "GUID Partition Map".
+
+New cards usually come from the factory as MBR + FAT32. A card can end up as GPT after it has been formatted on a computer.
+
+</details>
+
+</Admonition>
+
+All files that OpenBCI boards create are saved in the root of the card. You don't need to create any folders.
+
+#### Formatting SD Card on Windows 11
+
+These steps use **DiskPart**, a disk tool that comes with Windows. They set the card to MBR and format it as FAT32. They were tested on Windows 11.
+
+:::caution
+The `clean` command erases **everything** on the selected disk, without asking for confirmation. Back up anything you need from the card first. Disconnect other external drives so you don't select the wrong one by mistake.
 :::
 
+**1. Find the card's disk number**
+
+Insert the card. Right-click the Start button and open **Terminal (Admin)**. Then run:
+
+```
+diskpart
+```
+
+Inside DiskPart, run one command at a time:
+
+```
+list disk
+```
+
+A 32 GB card usually shows up as about 29 GB. An asterisk (`*`) in the **Gpt** column means the card uses GPT.
+
+Replace `N` below with the card's disk number:
+
+```
+select disk N
+detail disk
+```
+
+Check that the name, type (USB) and size match your card. **Stop if you can't confirm it's the card, or if the disk shows a Windows or system volume.**
+
+**2. Set the partition scheme and format the card**
+
+Run one line at a time. If a command fails, stop and check the error before you continue.
+
+```
+clean
+convert mbr
+create partition primary
+format fs=fat32 label=SDCARD quick
+assign
+exit
+```
+
+:::note
+After `create partition primary`, Windows may open a window asking you to format the disk. Click **Cancel** and continue in DiskPart.
+:::
+
+`SDCARD` is the name the card shows in File Explorer. If your Windows is in another language, DiskPart shows its messages in that language, but the commands are the same.
+
+**3. Check the result**
+
+Back in the terminal (these commands only work in PowerShell), replace `N` with the same disk number and run:
+
+```
+Get-Disk -Number N | Format-List PartitionStyle
+Get-Partition -DiskNumber N | Get-Volume | Format-List FileSystemLabel,FileSystem
+```
+
+`PartitionStyle` should show **MBR**, `FileSystemLabel` should show **SDCARD** and `FileSystem` should show **FAT32**.
+
+In File Explorer, right-click **SDCARD** and select **Eject** before you remove the card.
+
 #### Formatting SD Card on Mac
-![DiskUtility](../assets/CytonImages/DiskUtil_Erase.jpg)
-![SecureErase](../assets/CytonImages/DiskUtil_eraseSecure.jpg)
-![ScanDiskFormatterMAC](../assets/CytonImages/ScanDiskFormatter.jpg)
 
-#### Formatting SD Card on Windows
-![ScanDiskFormatterWin](../assets/CytonImages/SDformatterWin.jpg)
-![ScanDiskFormatterOverwriteWIN](../assets/CytonImages/SDformatterFullOverwrite.jpg)
+This command sets the card to MBR and formats it as FAT32 in one step. The OpenBCI team tested it on macOS.
 
-Another, and some say better, option is to use the SD Association's own formatter software. [Download it here](https://www.sdcard.org/downloads/formatter_4/). (available for Windows and Mac). We recommend using it if you are on a Windows machine, because the Windows format option does not allow for overwriting the disk. Make sure to select OverWrite Format Type when using the SDFormatter tool on Windows or Mac.
+:::caution
+`eraseDisk` erases **everything** on the selected disk. Make sure you pick the card and not your Mac's internal drive.
+:::
+
+**1. Find the card's disk identifier**
+
+Insert the card, open **Terminal** and run:
+
+```
+diskutil list
+```
+
+Find the card by its size. Its identifier looks like `/dev/disk4`. The number changes from computer to computer.
+
+**2. Format the card**
+
+Replace `/dev/diskN` with the card's identifier:
+
+```
+diskutil eraseDisk FAT32 CYTON32 MBRFormat /dev/diskN
+```
+
+`CYTON32` is the name the card will show in Finder.
+
+**3. Check the result**
+
+Run `diskutil list` again. The card should show `FDisk_partition_scheme` (this means MBR) and a `DOS_FAT_32` partition.
+
+Eject the card in Finder before you remove it.
 
 #### Formatting SD Card on Linux
-If you are using Linux, you can simply search the internet for "How to Format SD Card on Linux" and pick your favorite method.
+
+We haven't tested a specific method on Linux. Whatever tool you use, make sure the card ends up with an **MBR** partition table (some tools call it "msdos" or "DOS") and a single **FAT32** partition.
+
+### Writing to SD Card using the OpenBCI GUI
+
+Before starting the session, expand the dropdown in the "Write to SD Card?" section of the Control Panel with Cyton as the Data Source. Select the maximum file size in minutes. Note that the dropdown can scroll to show more options.
+
+![WriteToSDGUIScreenshot](../assets/CytonImages/GUI_V5-Cyton_WriteToSDCard_Screenshot.png)
+
+#### Check that the Cyton is recording
+
+With **Write to SD Card** enabled, the **blue LED** on the Cyton should blink 3 times when you click **Start Data Stream**. If it doesn't blink, the board is not recording to the card: stop and check how the card is formatted before you continue with your session.
+
+### Loading SD Card files for Playback using OpenBCI GUI
+
+**SD file conversion is no longer necessary in GUI v5. Simply select an SD card file from the Cyton or Cyton+Daisy and it will load for playback!**
+
+![LoadSDCardPlaybackScreenshot](../assets/CytonImages/GUI_V5-Cyton_LoadSDCardPlayback_Screenshot.png)
 
 ### Block Writing
 
@@ -66,7 +193,7 @@ In order to write OpenBCI data to the SD card in a timely fashion, we are using 
 
 ```
 
-The OpenBCI Processing sketch allows for selecting recording blocks from 'A' to 'L'. The small 'a' block allocation is for testing. You can use it if you like. Make sure the card is installed correctly on the OpenBCI board before you send the command to create the file. If you don't have the card installed, all is not lost! The program will hang until a valid card is installed and the file created. One of the nice things about writing the data in blocks is that once the block is written, it is on the card. In other words, if you create a file that allocates 30 minutes of record time and then stop your recording after only 15 minutes (by resetting the uC, or powering down the board, or pulling out the card) all of the data that was written will still be on the card!
+In the OpenBCI GUI, the "Write to SD Card?" dropdown selects the maximum file length (blocks 'A' to 'L'). The small 'a' block allocation is for testing. You can use it if you like. Make sure the card is installed correctly on the OpenBCI board before you send the command to create the file. If you don't have the card installed, all is not lost! The program will hang until a valid card is installed and the file created. One of the nice things about writing the data in blocks is that once the block is written, it is on the card. In other words, if you create a file that allocates 30 minutes of record time and then stop your recording after only 15 minutes (by resetting the uC, or powering down the board, or pulling out the card) all of the data that was written will still be on the card!
 
 ### OpenBCI Formatting
 
@@ -124,21 +251,13 @@ The saved file also contains meta-data at the beginning and end. Lines of text s
 
 ```
 
-The OpenBCI Processing Sketch has the functionality to read and convert these hexadecimal files to 'normal' data files.
+The OpenBCI GUI reads these hexadecimal files directly. See [Loading SD Card files for Playback using OpenBCI GUI](#loading-sd-card-files-for-playback-using-openbci-gui).
 
-### Writing to SD Card using the OpenBCI GUI
+### Converting Hex files in OpenBCI GUI (Deprecated)
 
-Before starting the session, expand the dropdown in the "Write to SD Card?" section of the Control Panel with Cyton as the Data Source. Select the maximum file size in minutes. Note that the dropdown can scroll to show more options.
-
-![WriteToSDGUIScreenshot](../assets/CytonImages/GUI_V5-Cyton_WriteToSDCard_Screenshot.png)
-
-### Loading SD Card files for Playback using OpenBCI GUI
-
-**SD file conversion is no longer necessary in GUI v5. Simply select an SD card file from the Cyton or Cyton+Daisy and it will load for playback!**
-
-![LoadSDCardPlaybackScreenshot](../assets/CytonImages/GUI_V5-Cyton_LoadSDCardPlayback_Screenshot.png)
-
-### Converting Hex files in OpenBCI GUI
+:::caution Deprecated
+This section only applies to OpenBCI GUI v4.2.0 and earlier. GUI v5 loads SD card files directly, so no conversion is needed. See [Loading SD Card files for Playback using OpenBCI GUI](#loading-sd-card-files-for-playback-using-openbci-gui).
+:::
 
 <details>
 
