@@ -165,6 +165,13 @@ Before starting the session, expand the dropdown in the "Write to SD Card?" sect
 
 ![WriteToSDGUIScreenshot](../assets/CytonImages/GUI_V5-Cyton_WriteToSDCard_Screenshot.png)
 
+:::caution Don't cut power while recording
+If the Cyton loses power, is reset, or the card is pulled out while it is recording, the card can get corrupted and you can lose the data from that session.
+
+- Start with fully charged or new batteries, especially for long recordings.
+- Always click **Stop Data Stream** before you turn off the board or remove the card.
+:::
+
 #### Check that the Cyton is recording
 
 With **Write to SD Card** enabled, the **blue LED** on the Cyton should blink 3 times when you click **Start Data Stream**. If it doesn't blink, the board is not recording to the card: stop and check how the card is formatted before you continue with your session.
@@ -193,7 +200,7 @@ In order to write OpenBCI data to the SD card in a timely fashion, we are using 
 
 ```
 
-In the OpenBCI GUI, the "Write to SD Card?" dropdown selects the maximum file length (blocks 'A' to 'L'). The small 'a' block allocation is for testing. You can use it if you like. Make sure the card is installed correctly on the OpenBCI board before you send the command to create the file. If you don't have the card installed, all is not lost! The program will hang until a valid card is installed and the file created. One of the nice things about writing the data in blocks is that once the block is written, it is on the card. In other words, if you create a file that allocates 30 minutes of record time and then stop your recording after only 15 minutes (by resetting the uC, or powering down the board, or pulling out the card) all of the data that was written will still be on the card!
+In the OpenBCI GUI, the "Write to SD Card?" dropdown selects the maximum file length (blocks 'A' to 'L'). The small 'a' block allocation is for testing. You can use it if you like. Make sure the card is installed correctly on the OpenBCI board before you send the command to create the file. If you don't have the card installed, all is not lost! The program will hang until a valid card is installed and the file created. One of the nice things about writing the data in blocks is that once the block is written, it is on the card. In other words, if you create a file that allocates 30 minutes of record time and then stop your recording after only 15 minutes (by clicking **Stop Data Stream** in the GUI), all of the data that was written will still be on the card!
 
 ### OpenBCI Formatting
 
