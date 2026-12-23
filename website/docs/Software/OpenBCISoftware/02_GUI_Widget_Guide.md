@@ -291,9 +291,20 @@ At the top of the EMG joystick widget there is a settings tab which opens up a t
 
 ## Networking
 
-The networking widget allows the streaming of data to other apps. Keep scrolling for an explanation of the four data types: Serial, UDP, OSC, and LSL. To see how it can be used with our different apps, check out our [Software page](../SoftwareLanding.md).
+The networking widget allows the streaming of data to other apps. Keep scrolling for an explanation of the four protocols: Serial, UDP, OSC, and LSL. To see how it can be used with our different apps, check out our [Software page](../SoftwareLanding.md).
 
-With the networking widget, you can send Time Series, FFT, EMG, Band Power, Accel/Aux, and Pulse data. The Accel/Aux option allows you to send Accelerometer, Analog Read, or Digital Read data.
+With the networking widget, you can send Time Series, FFT, EMG, EMG Joystick, Band Power, Focus, Accel/Aux, Marker, and Pulse data. The Accel/Aux option allows you to send Accelerometer, Analog Read, or Digital Read data.
+
+A protocol is a set of rules for how two programs exchange data. Here is a quick overview of the four options:
+
+| Protocol | What it is | Typical use |
+| --- | --- | --- |
+| [UDP](#udp) | Fast network messages between programs, on the same computer or on your local network | Python scripts and other custom apps |
+| [LSL](#lsl) | Lab Streaming Layer, a system for recording and syncing data from several devices | MATLAB, LabRecorder, Python, OpenViBE |
+| [OSC](#osc) | Open Sound Control, a protocol made for music and media apps | Max/MSP, Pure Data, Resolume |
+| [Serial](#serial) | Data sent over a USB cable to a device | Arduino |
+
+To test your connection, see [Testing Your Connection](#testing-your-connection).
 
 :::important
 Make sure to have the corresponding widget open, depending on the data type you would like to stream. **Full details of all possible outputs can be found at the [GUI Networking Guide](https://docs.google.com/document/d/e/2PACX-1vR_4DXPTh1nuiOwWKwIZN3NkGP3kRwpP4Hu6fQmy3jRAOaydOuEI1jket6V4V6PG4yIG15H1N7oFfdV/pub).**
@@ -313,7 +324,31 @@ Able to stream one data type. The data is sent sequentially, bit by bit, in cons
 
 ### UDP
 
-User Datagram Protocol is used primarily for establishing low-latency and loss-tolerating connections between applications on the internet. The UDP protocol allows for up to three different data sets to be sent to three different applications.
+User Datagram Protocol (UDP) is used primarily for establishing low-latency and loss-tolerating connections between applications, on the same computer or over a network. The UDP protocol allows for up to three different data sets to be sent to three different applications.
+
+Each stream has its own **IP** address and **Port**. The IP is the address of the computer that receives the data (`127.0.0.1` means "this same computer"), and the port is the "door" the receiving program listens on. The default values are shown below:
+
+![Networking widget set to UDP, with the default IP and port for each stream](../../assets/SoftwareImages/OpenBCISoftware/GUI_Networking_UDP.png)
+
+Your receiving program must listen on the same IP and port that you set in the widget. To send data to another computer, enter that computer's IP address. To quickly test a UDP stream, run [`udp_receive.py`](https://github.com/OpenBCI/OpenBCI_GUI/blob/master/Networking-Test-Kit/UDP/udp_receive.py) from the Networking Test Kit. It listens on `127.0.0.1:12345` by default.
+
+Start the UDP stream and the data stream in the GUI first, then run the script. If it works, you will see many messages like this one (shortened here):
+
+```
+{"type":"timeSeriesRaw","data":[[24.37,24.10,23.82,...],[29.99,22.12,14.99,...],...]}
+```
+
+This example uses `TimeSeriesRaw`: each inner list has the samples of one channel. Other data types use the same structure, but the content of `data` changes. See the [GUI Networking Guide](https://docs.google.com/document/d/e/2PACX-1vR_4DXPTh1nuiOwWKwIZN3NkGP3kRwpP4Hu6fQmy3jRAOaydOuEI1jket6V4V6PG4yIG15H1N7oFfdV/pub) for the details of each type.
+
+After about 10 seconds, the script stops and shows a summary:
+
+```
+Samples == 251
+Duration == 10
+Avg Sampling Rate == 25.1
+```
+
+Here, `Samples` is the number of **messages** received, not the number of EEG samples. Each message can have several samples per channel, so `Avg Sampling Rate` is lower than your board's sampling rate.
 
 ### LSL
 
@@ -332,6 +367,23 @@ You can find the [example Python script here in the GUI Networking Test Kit](htt
 Open Sound Control is a protocol for networking sound synthesizers, computers, and other multimedia devices for purposes such as musical performance or show control. OSC's advantages include interoperability, accuracy, flexibility, and enhanced organization and documentation.
 
 OSC works with MaxMSP, PureData, and Resolume.
+
+### Testing Your Connection
+
+The **[Networking Test Kit](https://github.com/OpenBCI/OpenBCI_GUI/tree/master/Networking-Test-Kit)** in the OpenBCI GUI repository has small scripts that send and receive data over each protocol. Use them to find out whether a problem is in the GUI, in your receiving program, or in the network:
+
+- If a **receive** script gets data from the GUI, the GUI is working, and the problem is probably in your other program or its settings.
+- If your program gets data from a **send** script but not from the GUI, check your Networking widget settings.
+
+| Folder | What's inside |
+| --- | --- |
+| [UDP](https://github.com/OpenBCI/OpenBCI_GUI/tree/master/Networking-Test-Kit/UDP) | Python scripts to send and receive UDP data, including markers for the [Marker widget](#marker) |
+| [LSL](https://github.com/OpenBCI/OpenBCI_GUI/tree/master/Networking-Test-Kit/LSL) | Python scripts to read LSL streams from the GUI, a MATLAB test script, and BrainFlow-to-LSL examples. See the [LSL guide](../CompatibleThirdPartySoftware/04-LSL.md). |
+| [OSC](https://github.com/OpenBCI/OpenBCI_GUI/tree/master/Networking-Test-Kit/OSC) | Python scripts to send and receive OSC messages, and Pure Data examples |
+| [Serial](https://github.com/OpenBCI/OpenBCI_GUI/tree/master/Networking-Test-Kit/Serial) | An Arduino example sketch and serial port tests |
+| [BrainFlow](https://github.com/OpenBCI/OpenBCI_GUI/tree/master/Networking-Test-Kit/BrainFlow) | Python scripts for the GUI's [BrainFlow Streamer](01-OpenBCI_GUI.md#brainflow-streaming-board-feature) |
+
+See the [kit's README](https://github.com/OpenBCI/OpenBCI_GUI/tree/master/Networking-Test-Kit) for installation and the arguments of each script.
 
 ## Marker
 
@@ -363,11 +415,11 @@ There are three ways to insert a marker into the data stream:
 
 The GUI listens for **single float values** sent over UDP.
 
-- The UDP receiver listens for data on the specified IP address and port. These can be adjusted using the **Receive IP** and **Receive Port** fields inside the Marker Widget.
+- The UDP receiver listens for data on the specified IP address and port. These can be adjusted using the **Receive IP** and **Receive Port** fields inside the Marker Widget. The defaults are IP `127.0.0.1` and port `12350`.
 - When an external application sends a single float value, the GUI records that value as a marker.
 - Updating the IP address or port in the GUI will automatically restart the UDP listener.
 
-Here is an **[example Python script in the GUI Networking Test Kit](https://github.com/OpenBCI/OpenBCI_GUI/blob/db1cbc580980f725c85f6d46ec98e2f7cefb9851/Networking-Test-Kit/UDP/udp_send_marker.py)** that sends markers over UDP to the OpenBCI GUI.
+Here is an **[example Python script in the GUI Networking Test Kit](https://github.com/OpenBCI/OpenBCI_GUI/blob/master/Networking-Test-Kit/UDP/udp_send_marker.py)** that sends markers over UDP to the OpenBCI GUI. It uses the same defaults (`127.0.0.1`, port `12350`), so it works without changing any settings.
 
 ### Viewing and Accessing Markers
 
