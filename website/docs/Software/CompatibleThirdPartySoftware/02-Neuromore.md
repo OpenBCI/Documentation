@@ -3,20 +3,37 @@ id: Neuromore
 title: Neuromore
 ---
 
-Neuromore is an EEG streaming and processing studio. Like BrainBay and BioEra, it is a visual environment used to process signals in real time.
+[Neuromore Studio](https://github.com/neuromore/studio) is an EEG streaming and processing studio. Like [BrainBay](Software/CompatibleThirdPartySoftware/05-BrainBay.md) and [BioEra](Software/CompatibleThirdPartySoftware/06-BioEra.md), it is a visual environment used to process signals in real time.
+
+:::note
+This guide was written for an older version of Neuromore Studio, and the screenshots come from that version. According to the [Neuromore Studio README](https://github.com/neuromore/studio), Studio requires signing in with a neuromore account and has no offline mode.
+:::
+
+## Which OpenBCI Boards Are Supported?
+
+According to [Neuromore's biosensor documentation](https://docs.neuromore.com/neuromore-studio/biosensors/):
+
+| Board | Status (per Neuromore) | Connection |
+| --- | --- | --- |
+| Cyton | Supported | Built-in OpenBCI driver (USB Dongle), or BrainFlow |
+| Cyton + Daisy | Beta | Built-in OpenBCI driver (USB Dongle), or BrainFlow |
+| Ganglion | Beta | BrainFlow only |
+
+This guide shows the built-in driver with a Cyton.
 
 ## Setting Up Your Environment
 
-**Windows**: Neuromore Studio is available for Windows 10 and 11.
+Neuromore Studio has downloads for **Windows**, **macOS**, and **Ubuntu Linux** on its [GitHub releases page](https://github.com/neuromore/studio/releases).
 
-**MacOS**: Neuromore Studio is available for MacOS, but see the [FTDI OS X fix](Troubleshooting/05-FTDI_Driver_Fix_Mac.md) before using it.
+Before connecting your board, follow the FTDI fix for your operating system so the Dongle streams smoothly:
 
-**Linux**: If you have Linux, you can use Neuromore through a virtual machine program like VirtualBox. Check out our VirtualBox tutorial [here!](Software/CompatibleThirdPartySoftware/07-VirtualBox.md) See [FTDI Linux Fix](Troubleshooting/03-FTDI_Fix_Linux.md).
+- [FTDI Buffer Fix on Windows](Troubleshooting/04-FTDI_Fix_Windows.md)
+- [FTDI Buffer Fix on Mac](Troubleshooting/05-FTDI_Driver_Fix_Mac.md)
+- [FTDI Buffer Fix on Linux](Troubleshooting/03-FTDI_Fix_Linux.md)
 
 ## Installation
 
-Download the latest version of Neuromore Studio for your operating system from their [website](http://neuromore.com/). After installation, the application will be in the folder `neuromore -> Studio`.
-To view software specifications of current _and_ older releases, head to the Neuromore Studio [Github repo](https://github.com/neuromore/studio/releases/).
+Download the latest version of Neuromore Studio for your operating system from the [Neuromore Studio releases page](https://github.com/neuromore/studio/releases) and install it.
 
 ## Getting Started
 
@@ -55,7 +72,7 @@ If your OBCI Board doesn't show up in Neuromore Studio, try the following steps:
 
 **NOTE:** If your board is connected properly, Neuromore should have no trouble connecting to it.
 
-## Getting Started
+## Exploring the Getting Started Example
 
 To get started with Neuromore, open the "Getting Started" classifier in the OpenBCI folder of the "Back-End File System" pane:
 
@@ -65,7 +82,7 @@ An example of Neuromore's visual programming language will appear. Click the wre
 
 <img src="https://raw.githubusercontent.com/openbci-archive/Docs/master/assets/images/Third_party_software/neuromore_getting_started.png" width="80%" />
 
-Neuromore calls these graphs of interconnected processing units "Classifiers". The basic structure of a classifer consists of a input device (such as OpenBCI V3) connected to processing nodes that end in some sort of output node.
+Neuromore calls these graphs of interconnected processing units "Classifiers". The basic structure of a classifier consists of an input device (such as the Cyton) connected to processing nodes that end in some sort of output node.
 
 Some of the output nodes produce visual output, like graphs in the time or frequency domain. However, the default Neuromore Studio layout doesn't have windows open for those outputs. To add a window for time-domain outputs, click on the View tab of the toolbar, then Add -&gt; Signal View.
 
@@ -101,7 +118,7 @@ The best example within the classifier is perhaps the dynamic alpha detector.
 
 This alpha detector maintains a 30 sec average of the ratio between the alpha (8-12 Hz) and the background signal intensity. The detector itself reports an alpha reward that is dynamically changed by the average alpha/background ratio. This system is adaptive to lower or high alpha environments and makes alpha rewards harder when the average alpha ratio is high and vice-versa.
 
-By changing the "sensibility" parameter node you can then manually tune the relative "difficulty" that is necesary to attain an alpha detection.
+By changing the "sensibility" parameter node you can then manually tune the relative "difficulty" that is necessary to attain an alpha detection.
 
 This system is flexible to different electrodes and electrode placement as it adjusts dynamically its expectations of what alpha "looks like".
 
@@ -109,8 +126,9 @@ From this example we can see the power of statistics and simple logic that can e
 
 ## Documentation and Resources
 
-- [neuromore.com](https://doc.neuromore.com/?cat=0&page=3#device-details-openbci)
+- [Neuromore biosensor documentation](https://docs.neuromore.com/neuromore-studio/biosensors/)
+- [Neuromore Studio on GitHub](https://github.com/neuromore/studio)
 - [Video tutorials](https://www.youtube.com/channel/UCAOU6SsvwCwC30hJaFLhWgw)
 - [Graphical Programming](http://c2.com/cgi/wiki?GraphicalProgrammingLanguage)
 
-Did you use Neuromore and OpenBCI to build something new? Post about it on our [forum!](https://openbci.com/forum/)
+Did you use Neuromore and OpenBCI to build something new? Post about it on our [Community page](https://openbci.com/community/)!

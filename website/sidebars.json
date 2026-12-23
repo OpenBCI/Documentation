@@ -157,12 +157,11 @@
           },
           "items": [
             "Software/CompatibleThirdPartySoftware/Matlab",
-            "Software/CompatibleThirdPartySoftware/Neuromore",
-            "Software/CompatibleThirdPartySoftware/OpenVibe",
             "Software/CompatibleThirdPartySoftware/LSL",
+            "Software/CompatibleThirdPartySoftware/OpenVibe",
             "Software/CompatibleThirdPartySoftware/BrainBay",
-            "Software/CompatibleThirdPartySoftware/BioEra",
-            "Software/CompatibleThirdPartySoftware/VirtualBox"
+            "Software/CompatibleThirdPartySoftware/Neuromore",
+            "Software/CompatibleThirdPartySoftware/BioEra"
           ]
         }
       ]

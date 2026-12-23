@@ -3,21 +3,26 @@ id: BrainBay
 title: BrainBay
 ---
 
-From their OpenBCI tutorials page: BrainBay is an open-source visual programming language (VPL) for rapid prototyping of EEG digital signal processing steps (or data flows).
+[BrainBay](https://github.com/ChrisVeigl/BrainBay) is a free, open-source biofeedback and neurofeedback program for Windows. You build your signal processing steps visually, by connecting blocks (a "visual programming language"). It includes drivers for OpenBCI boards.
 
-They recently added an OpenBCI driver to their software, making it easy to use BrainBay with OpenBCI products.
-
-## Setting Up Your Environment
-
-**Windows:** BrainBay only works with the Windows operating system.
-
-**MacOS and Linux:** If you have Mac OS or Linux, you can use BrainBay through a virtual machine program like VirtualBox. Check out our VirtualBox tutorial [here!](Software/CompatibleThirdPartySoftware/07-VirtualBox.md)
+:::note
+This guide was written for an older version of BrainBay (2.1). Menu names may be different.
+:::
 
 ## Installation
 
-Click on the download link for the latest version of BrainBay here: (http:). If you're using a virtual machine, be sure to download and set up BrainBay from within the VM environment.
+Download the installer (`Setup_BrainBay.exe`) from the [BrainBay releases page](https://github.com/ChrisVeigl/BrainBay/releases).
 
-Click **Setup_BrainBay_v2.1.exe**, or the equivalent .exe for the latest version, and follow the prompts to run the program. When you're finished, a BrainBay icon should appear on your desktop.
+Run the installer and follow the prompts. When you're finished, a BrainBay icon should appear on your desktop.
+
+## Which OpenBCI Element Should I Use?
+
+In BrainBay, each block is called an "element". There are two elements you can use to connect an OpenBCI board:
+
+| Element | Boards | Notes |
+| --- | --- | --- |
+| **BrainFlow** element | Cyton, Cyton + Daisy, Ganglion | Uses [BrainFlow](ForDevelopers/01-SoftwareDevelopment.md). For the Ganglion, it supports both the BLED112 dongle and the computer's built-in Bluetooth ("Ganglion Native"). |
+| **EEG Amplifier** element ("OpenBCI 8 Channels" / "OpenBCI 16 Channels") | Cyton, Cyton + Daisy | Older driver that reads the Cyton's serial data directly. This is the method shown below. |
 
 ## Getting Started
 
@@ -25,23 +30,21 @@ Double-clicking the BrainBay icon will open a demo screen. To learn more about B
 
 To begin using BrainBay yourself, click Design -> New from the toolbar at the top of the screen.
 
-You're now ready to use BrainBay for EEG streaming and analysis.
-
 ## Importing data from OpenBCI to BrainBay
 
-BrainBay does have an "import data from file" option, but it is only compatible with archive (.arc) files. The OpenBCI GUI saves data as comma-delimited .txt files. So, unless you have another application that saves data from your OpenBCI board as .arc files, you need to stream data live to use BrainBay.
+BrainBay's "import data from file" option only works with archive (.arc) files. The OpenBCI GUI saves data as comma-separated values (CSV) in .txt files, so you can't import those recordings directly. Instead, stream your data live, as shown below.
 
 ## Live Stream from OpenBCI to BrainBay
 
 To stream data live from your OpenBCI board within a BrainBay design, select Insert Element -> Source -> Biosignal/EEG Amplifier and one of the OpenBCI devices. For example, if you are using a Cyton board (without the Daisy extension), select "OpenBCI 8 Channels".
 
-After selecting your device, an EEG window will appear. Select your device's COM port. If you're using VirtualBox, our [VirtualBox tutorial](Software/CompatibleThirdPartySoftware/07-VirtualBox.md) has a section on finding the COM port of a connected hardware device.
+After selecting your device, an EEG window will appear. Select your device's COM port. To find it, see the [FTDI Buffer Fix on Windows](Troubleshooting/04-FTDI_Fix_Windows.md) guide.
 
 Click "Connect/Disconnect." A checkmark should appear in the "connected:" box.
 
-Exit out of the device configuration window. An icon corresponding to your OpenBCI board should have appeared in your design window, like below. Re-open the configuration window at any time by right-clicking on the icon.
+Exit out of the device configuration window. An icon corresponding to your OpenBCI board should have appeared in your design window. Re-open the configuration window at any time by right-clicking on the icon.
 
-You're now streaming data from your board! In the next section, we'll show a simple example of how to use and display your OpenBCI data using BrainBay tools.
+Your board is now connected to BrainBay. In the next section, we'll show a simple example of how to display your OpenBCI data.
 
 ## Quick Project: Using the Oscilloscope Tool
 
@@ -59,12 +62,12 @@ Press the "Play (F7)" button at the bottom of the BrainBay screen. A red LED on 
 
 Tap on the pins of your OpenBCI Cyton board. You should see a signal response in the oscilloscope window.
 
-You are now using BrainBay to view data streamed from your OpenBCI board! Feel free to connect one of the other OpenBCI channels to "chan2" on the oscilloscope icon to view signals from multiple pins at once. Once you're comfortable with the oscilloscope tool, explore BrainBay's other target and processing tools.
+You are now using BrainBay to view live data from your OpenBCI board. To see more than one channel at once, connect another OpenBCI channel to "chan2" on the oscilloscope icon.
 
-Want to learn more about BrainBay's capabilities with OpenBCI hardware? Check out their [BrainBay & OpenBCI tutorials](https://sites.google.com/site/biofeedbackpages/brainbay-openbci) page.
 
 ## Documentation
 
-Documentation for the BrainBay software can be found here: ()
+- [BrainBay on GitHub](https://github.com/ChrisVeigl/BrainBay): source code, README, and releases.
+- [BrainBay & OpenBCI tutorials](https://sites.google.com/site/biofeedbackpages/brainbay-openbci): a community tutorial page (written for older versions).
 
-Did you use BrainBay and OpenBCI to build something new? Post about it on our [community page!](http://openbci.com/community/)
+Did you use BrainBay and OpenBCI to build something new? Post about it on our [Community page](https://openbci.com/community/)!
