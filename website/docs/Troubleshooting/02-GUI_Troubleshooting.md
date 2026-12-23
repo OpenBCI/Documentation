@@ -12,6 +12,7 @@ title: GUI Troubleshooting
   - [Run GUI from Processing IDE](Software/OpenBCISoftware/01-OpenBCI_GUI.md#running-the-openbci-gui-from-the-processing-ide) or [Visual Studio Code (Preferred)](https://github.com/OpenBCI/OpenBCI_GUI/wiki/Developer-Setup).
   - Go to Debugging.pde and change `boolean isVerbose = false;` to `boolean isVerbose = true;`.
 - You can share the Console Log as text or a file on the Forums or GitHub. This is typically a requirement for new issues on GitHub.
+- The GUI also saves the Console Log of each session to a file in `[USER]/Documents/OpenBCI_GUI/Console_Data`.
 - You can use keyboard shortcuts within the Console Window to Open Log as Text(`f`), Copy Full Log Text(`c`), Copy Last Line (`l`), Jump to Last Line(`j`), Scroll Down(`Down Key`), and Scroll Up(`Up Key`).
 
 ![gui troubleshooting console window](../assets/SoftwareImages/OpenBCISoftware/gui_troubleshooting_consoleLogWindow.png)<br />
@@ -57,8 +58,8 @@ The default gain of 24x may be too high for most. The optimal gain will vary dep
 
 ## High DPI Scaling
 
-- [On Windows](Software/OpenBCISoftware/01-OpenBCI_GUI.md#install-openbci_gui-on-windows)
-- [On Linux](Software/OpenBCISoftware/01-OpenBCI_GUI.md#install-openbci_gui-on-linux)
+- [On Windows](Software/OpenBCISoftware/01-OpenBCI_GUI.md#install-and-run-the-gui-on-your-operating-system)
+- [On Linux](Software/OpenBCISoftware/01-OpenBCI_GUI.md#install-and-run-the-gui-on-your-operating-system)
 
 ## Data on all channels without electrodes connected
 

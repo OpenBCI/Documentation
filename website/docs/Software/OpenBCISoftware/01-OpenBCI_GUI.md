@@ -5,7 +5,7 @@ title: The OpenBCI GUI
 
 ![image](../../assets/SoftwareImages/OpenBCISoftware/GUI-V4-Screenshot.jpg)
 
-The OpenBCI GUI is OpenBCI's powerful software tool for visualizing, recording, and streaming data from OpenBCI Boards. Data can be displayed in real time, played back, saved to your computer in CSV or BDF+ format, and streamed live to third-party software such as MATLAB.
+The OpenBCI GUI is OpenBCI's powerful software tool for visualizing, recording, and streaming data from OpenBCI Boards. Data can be displayed in real time, played back, saved to your computer in CSV or BDF+ format, and streamed live to third-party software.
 
 It can be launched as a standalone application or as a sketch from Processing (a Java-based programming language). In this guide, we cover both scenarios.
 
@@ -17,28 +17,42 @@ import GuiDownloadButton from '@site/src/components/GuiDownloadButton'
 
 ## Hardware/Driver Setup for OpenBCI_GUI
 
-The Ganglion, Cyton, and CytonDaisy boards are compatible with the OpenBCI GUI.
+The Ganglion, Cyton, and Cyton + Daisy boards are compatible with the OpenBCI GUI. Before connecting your board, check the notes for your board and your operating system.
 
-#### Ganglion on macOS/Windows/Linux
+### Ganglion
 
 The OpenBCI Ganglion uses Bluetooth LE (also known as Bluetooth Smart or Bluetooth 4.0). To use the Ganglion, you need the **[Ganglion USB Dongle](https://shop.openbci.com/products/ganglion-dongle).**
 
-**Important MacOS BLE Workaround:**
-If you are running MacOS 11+ and having issues streaming your Ganglion, see the [MacOS BLE workaround](../../Troubleshooting/MacOS_Ganglion_BLE_Workaround.md).
+### Cyton and Cyton + Daisy
 
-#### Cyton and Cyton+Daisy Drivers
+The Cyton's USB Dongle uses an FTDI chip, so your computer needs the FTDI driver to communicate with it.
 
-If it’s your first time working with OpenBCI and you own the Cyton or Cyton+Daisy, [make sure to install the latest FTDI driver](https://www.ftdichip.com/Drivers/VCP.htm) for your operating system.
+### Notes for Your Operating System
 
-**The FTDI driver is only necessary for Windows 8, Windows 10, and Mac OS X 10.9 through 10.15. If you are running a Mac from mid-2015 or newer, you do not need to install the FTDI driver.**
+<details>
 
-### Linux Users: Serial Port Permissions
+<summary><b>Windows</b></summary>
 
-<p /><details>
+- On Windows 10 and 11, the FTDI driver usually installs automatically the first time you plug in the Dongle. If the Dongle doesn't show up as a COM port, install the [latest FTDI driver](https://www.ftdichip.com/Drivers/VCP.htm).
+- **Cyton:** follow the [FTDI Buffer Fix on Windows](../../Troubleshooting/04-FTDI_Fix_Windows.md) so your data streams smoothly.
 
-<summary><b><i>Attention Linux Users: Expand this dropdown for important details. This fix affects all communications between Ganglion/Cyton and your computer via serial ports.</i></b></summary><br />
+</details>
 
-Before trying to connect to any OpenBCI boards on Linux, ensure you have permission to access the serial ports on your machine. Otherwise, you will get the error `Failed to connect using /dev/ttyUSB0` or a similar message. This can be fixed by adding your user to the `dialout` group in Ubuntu. Here is a [detailed explanation and fix](https://websistent.com/fix-serial-port-permission-denied-errors-linux/). Here is the short version:<br /><br />
+<details>
+
+<summary><b>macOS</b></summary>
+
+- On macOS 11 or newer, you don't need to install the FTDI driver.
+- **Cyton:** follow the [FTDI Buffer Fix on Mac](../../Troubleshooting/05-FTDI_Driver_Fix_Mac.md) so your data streams smoothly.
+- **Ganglion:** if you have issues streaming your Ganglion, see the [macOS BLE workaround](../../Troubleshooting/MacOS_Ganglion_BLE_Workaround.md).
+
+</details>
+
+<details>
+
+<summary><b>Linux</b></summary>
+
+**Serial port permissions (Cyton and Ganglion):** Before trying to connect to any OpenBCI board on Linux, make sure you have permission to access the serial ports on your machine. Otherwise, you will get the error `Failed to connect using /dev/ttyUSB0` or a similar message. You can fix this by adding your user to the `dialout` group. Here is a [detailed explanation and fix](https://websistent.com/fix-serial-port-permission-denied-errors-linux/). Here is the short version:
 
 1.  First, verify if your user belongs to the "dialout" group using the `id` command.<br />
     - Type `id -Gn <username>` in the terminal and check if it prints `dialout` as one of the options.<br />
@@ -49,99 +63,84 @@ Before trying to connect to any OpenBCI boards on Linux, ensure you have permiss
 3.  Restart Ubuntu.
 4.  Repeat step one. Try the `id` command again.
 
-</details><p />
+**Cyton:** follow the [FTDI Buffer Fix on Linux](../../Troubleshooting/03-FTDI_Fix_Linux.md) so your data streams smoothly.
+
+</details>
 
 ## Installing the OpenBCI GUI as a "Standalone" Application
 
-### Download the Standalone App
-
 The fastest way to run the GUI is to download the standalone app. To do this, go to the **[Downloads](https://openbci.com/downloads)** page of the OpenBCI website, and click the download link that matches your operating system and machine.
 
-![image](../../assets/SoftwareImages/OpenBCISoftware/DownloadsUpdated.png)
+![OpenBCI GUI downloads for Mac, Windows, and Linux](../../assets/SoftwareImages/OpenBCISoftware/GUI_Downloads.png)
 
-### Install OpenBCI_GUI On macOS
-
-Drag and drop the `OpenBCI_GUI` application to your `Applications` folder.
-
-![Drag and drop application](../../assets/SoftwareImages/OpenBCISoftware/gui_drag_and_drop.png)
-
-### Install OpenBCI_GUI On Windows
-
-Move the `OpenBCI_GUI` directory to any location you prefer.
+### Install and Run the GUI on Your Operating System
 
 <details>
 
-<summary><i>Windows Users: How to run the GUI with High DPI Screens</i></summary>
+<summary><b>macOS</b></summary>
 
-<br />If you have a high DPI screen and are running Windows 10, you may notice that the GUI is hard to see, and nothing seems to scale correctly.<br />
+1. Drag and drop the `OpenBCI_GUI` application to your `Applications` folder.
 
-1.  First, close the GUI if it is open.<br />
+    ![Drag and drop application](../../assets/SoftwareImages/OpenBCISoftware/gui_drag_and_drop.png)
 
-2.  Next, right click on `OpenBCI_GUI.exe` and select `Properties`. The following window should pop up:<br />
+2. Go to your `Applications` folder and double-click `OpenBCI_GUI`. You may see a message asking if you're sure you want to open it. Click `Open` and the app will launch.
 
-![gui windows properties menu](../../assets/SoftwareImages/OpenBCISoftware/GUI-WindowsProperties.png)<br />
+    ![allow GUI to run](../../assets/SoftwareImages/OpenBCISoftware/ganglion_permissions.png)
 
-3.  Select the `Compatibility` tab at the top of this window, and then click `Change high DPI settings`.<br />
+</details>
 
-![gui windows properties compatibility](../../assets/SoftwareImages/OpenBCISoftware/GUI_WindowsProperties_Compatibility.png)<br />
+<details>
 
-4.  In the section labeled `High DPI scaling override`, check the box `Override high DPI scaling behavior` and change from `Application` to `System (Enhanced)`.<br />
+<summary><b>Windows</b></summary>
 
-![gui windows override high dpi scaling](../../assets/SoftwareImages/OpenBCISoftware/GUI_Windows_OverrideHighDPI.png)<br />
+1. Move the `OpenBCI_GUI` folder to any location you prefer.
+2. Open the `OpenBCI_GUI` folder and double-click `OpenBCI_GUI.exe`.
+
+**High DPI screens:** If you have a high DPI screen, you may notice that the GUI is hard to see and nothing seems to scale correctly. To fix this:
+
+1.  First, close the GUI if it is open.
+
+2.  Next, right click on `OpenBCI_GUI.exe` and select `Properties`. The following window should pop up:
+
+    ![gui windows properties menu](../../assets/SoftwareImages/OpenBCISoftware/GUI-WindowsProperties.png)
+
+3.  Select the `Compatibility` tab at the top of this window, and then click `Change high DPI settings`.
+
+    ![gui windows properties compatibility](../../assets/SoftwareImages/OpenBCISoftware/GUI_WindowsProperties_Compatibility.png)
+
+4.  In the section labeled `High DPI scaling override`, check the box `Override high DPI scaling behavior` and change from `Application` to `System (Enhanced)`.
+
+    ![gui windows override high dpi scaling](../../assets/SoftwareImages/OpenBCISoftware/GUI_Windows_OverrideHighDPI.png)
 
 5.  That's it! Once the settings have been changed, restart the GUI!
 
 </details>
 
-### Install OpenBCI_GUI On Linux
+<details>
 
-<p>Unzip the downloaded application and place in desired location.</p>
+<summary><b>Linux</b></summary>
 
-<p />
-  <details>
-  <summary><i>Linux Users: How to run the GUI with High DPI Screens</i></summary>
-  On Linux, there is currently no way to force scaling. However, here is a [link to a script that should work](https://github.com/kaueraal/run_scaled).
-  </details>
-<p />
+1. Unzip the downloaded application and place it in any location you prefer.
+2. Open a terminal and go to the folder of the unzipped application (with `cd`).
+3. Launch the GUI with this command:
 
-## Running the OpenBCI_GUI
+    ```bash
+    ./OpenBCI_GUI
+    ```
 
-**Important Notes:**
+    If you have issues, try running it with `sudo`:
 
-- In some cases, there may be issues with the way your machine handles the BLE application that enables communication with the Ganglion Board.
-- If you encounter additional issues, please visit the [OpenBCI_GUI Section](https://openbci.com/forum/index.php?p=/categories/openbci_gui) of our Forum.
+    ```bash
+    sudo ./OpenBCI_GUI
+    ```
 
-### Running on macOS
+**High DPI screens:** On Linux, there is currently no way to force scaling. However, here is a [link to a script that should work](https://github.com/kaueraal/run_scaled).
 
-Navigate to your `Applications` folder and double-click the `OpenBCI_GUI`. You may see a message pop up asking if you're sure you want to open it. Click `Open` and the app will launch.
+</details>
 
-![allow GUI to run](../../assets/SoftwareImages/OpenBCISoftware/ganglion_permissions.png)
-
-### Running on Windows
-
-Navigate to your `OpenBCI_GUI` directory, double click `OpenBCI_GUI.exe`.
-
-### Running on Linux
-
-Open a terminal application and navigate to the directory (with `cd`) of the unzipped application.
-
-Then, launch the Application from terminal with the command:
-
-```
-
-$ ./OpenBCI_GUI
-
-```
-
-or
-
-```
-
-$ sudo ./OpenBCI_GUI
-
-```
-
-This will launch the OpenBCI_GUI. **If you experience issues, try running with or without `sudo`.**
+:::note
+If you run into issues, visit the [OpenBCI_GUI section](https://openbci.com/forum/index.php?p=/categories/openbci_gui) of our Forum.
+:::
 
 ## Using the OpenBCI GUI
 
@@ -157,12 +156,12 @@ Check out this [Youtube video](https://www.youtube.com/watch?v=agV1B2l-QLw) on h
 
 ### Access Recorded Data
 
-OpenBCI users always have free access to live and recorded data! Recorded data is saved to your local computer to respect privacy and freedom of use. Also, you have the option to save data as a CSV text file or BDF+ format.
+OpenBCI users always have free access to live and recorded data! Recorded data is saved to your local computer to respect privacy and freedom of use. Also, you have the option to save data in the **OpenBCI** format (a CSV text file with a `.txt` extension) or in **BDF+** format.
 
 ![Session Data Control Panel Screenshot](../../assets/SoftwareImages/OpenBCISoftware/OpenBCI_GUI-SessionDataControlPanel_Screenshot.png)
 
 :::info Where do I find my Data?
-By default, **the GUI stores all user data and raw EEG recordings in `[USER]/Documents/OpenBCI_GUI`** and names each session with an autogenerated timestamp. Saved data does not have filters applied. This gives you the freedom to change and experiment with other filters during playback.
+By default, **the GUI stores raw EEG recordings in `[USER]/Documents/OpenBCI_GUI/Recordings`** and names each session with an autogenerated timestamp. Saved data does not have filters applied. This gives you the freedom to change and experiment with other filters during playback.
 :::
 
 Starting with GUI 5.1.0, you can save data simultaneously to the BrainFlow CSV format, which [can be used directly in BrainFlow](../../ForDevelopers/01-SoftwareDevelopment.md) for offline processing, training, and experimentation.
@@ -216,15 +215,30 @@ For all data modes, the GUI will load all GUI-related settings automatically. Af
 
 #### External Process to GUI
 
-This feature allows more advanced users to connect to OpenBCI boards using an external process (such as a Python script) and simultaneously send unfiltered data to the OpenBCI GUI. **Users may find this necessary for developing apps while wanting to use the GUI to visualize data.** Make sure to specify the same IP address and port mentioned in the primary process. Here is the [official BrainFlow Documentation for Streaming Board](https://brainflow.readthedocs.io/en/stable/SupportedBoards.html?highlight=streaming%20board#streaming-board).
+This feature allows more advanced users to connect to OpenBCI boards using an external process (such as a Python script) and simultaneously send unfiltered data to the OpenBCI GUI. **Users may find this necessary for developing apps while wanting to use the GUI to visualize data.**
+
+1. In your code, connect to your board with BrainFlow as usual. After `prepare_session()`, call `add_streamer()` with a multicast IP address (from 224.0.0.0 to 239.255.255.255) and a port, for example `add_streamer("streaming_board://225.1.1.1:6677")`. Then call `start_stream()`.
+2. Open the GUI and select **Streaming (from external)** as the data source.
+3. Enter the same IP address and port that you used in your code, and select your board type.
+4. Start the session.
 
 ![BrainFlow Streaming Board Screenshot](../../assets/SoftwareImages/OpenBCISoftware/OpenBCI_GUI-StreamingBoardCP_Screenshot.png)
 
+For more details, see the [official BrainFlow documentation for the Streaming Board](https://brainflow.readthedocs.io/en/stable/SupportedBoards.html#streaming-board).
+
 #### GUI to External Process
 
-Similarly, you can reverse this process by using the BrainFlow Streamer set to "Network" and specifying the IP address and port there. The data sent out from the GUI is unfiltered. Here is the [official BrainFlow Documentation for Streaming Board](https://brainflow.readthedocs.io/en/stable/SupportedBoards.html?highlight=streaming%20board#streaming-board).
+Similarly, you can reverse this process: the GUI connects to your board and sends the data to your code. The data sent out from the GUI is unfiltered.
+
+1. Start the OpenBCI GUI and select your board type.
+2. Before starting the session, toggle on the **Network** option under the BrainFlow Streamer settings, and enter a multicast IP address (from 224.0.0.0 to 239.255.255.255) and a port, for example 225.1.1.1 and 6677.
+3. Start the session.
+4. In your code, create a `BoardShim` with `BoardIds.STREAMING_BOARD` instead of your board's ID. In its input parameters, set `ip_address` and `ip_port` to the same values you used in the GUI, and set `master_board` to the ID of the board connected to the GUI (for example, `BoardIds.CYTON_BOARD`).
+5. Call `prepare_session()` and `start_stream()`, and read the data as usual.
 
 ![BrainFlow Streamer over Network Option](../../assets/SoftwareImages/OpenBCISoftware/OpenBCI_GUI-BrainFlowStreamerNetworkSetting_Screenshot.png)
+
+For more details, see the [official BrainFlow documentation for the Streaming Board](https://brainflow.readthedocs.io/en/stable/SupportedBoards.html#streaming-board).
 
 #### GUI To GUI Data Streaming
 
@@ -359,15 +373,33 @@ If you are encountering issues launching the GUI at this point, please head to t
 
 ### Location of saved data
 
-**By default, all GUI recordings are stored in `User/Documents/OpenBCI_GUI/Recordings` on all operating systems.**
+**By default, all GUI recordings are stored in `[USER]/Documents/OpenBCI_GUI/Recordings` on all operating systems.**
+
+The `[USER]/Documents/OpenBCI_GUI` folder has these subfolders:
+
+| Folder | What it contains |
+| --- | --- |
+| `Recordings` | Your recordings, with one `OpenBCISession_` folder per session (see below) |
+| `Settings` | GUI settings that you save and load (see [Saving/Loading Settings](#decrease-setup-time-by-savingloading-settings)) |
+| `Console_Data` | A `Console_date_time.txt` file with the [Console Log](../../Troubleshooting/02-GUI_Troubleshooting.md#the-gui-console-log) of each GUI session, and `Brainflow_` log files from connecting to your board |
+| `Screenshots` | Screenshots taken with the `m` key. This folder is created the first time you take a screenshot. |
 
 ### More information about saved data
 
-Data from the GUI is recorded into a `BrainFlow-RAW_date_time` CSV file and `OpenBCI-RAW_date_time` CSV file in txt format. Each GUI session will have its own directory titled `OpenBCISession_date_time`. The picture below shows three recordings within one GUI session.
+Each GUI session has its own folder, named `OpenBCISession_` followed by the session name. By default, the session name is the date and time, and you can change it in the **Session Data** panel. With the default settings, each recording creates two files in that folder:
+
+| File | Created by | Format |
+| --- | --- | --- |
+| `OpenBCI-RAW-date_time.txt` | **Session Data** → **OpenBCI** | CSV text file with a `.txt` extension |
+| `BrainFlow-RAW_sessionname_0.csv` | **BrainFlow Streamer** → **File** | CSV file that you can [load directly in BrainFlow](../../ForDevelopers/01-SoftwareDevelopment.md) |
+
+If you stop and restart streaming, the GUI creates a new pair of files in the same session folder: a new `OpenBCI-RAW` file with the new date and time, and a new `BrainFlow-RAW` file with the next number (`_1`, `_2`, and so on). The picture below shows three recordings within one GUI session.
 
 ![GUI data files](../../assets/SoftwareImages/OpenBCISoftware/GUI_data_files.png)
 
-The BrainFlow CSV files are generated by the BrainFlow Streamer feature when set to stream to file. _This feature can also be used to send raw data over a network._ By default, BrainFlow streamer saves data to this folder.
+If you select **BDF+** instead of **OpenBCI** in the **Session Data** panel, the GUI saves a single `OpenBCI-BDF-date_time.bdf` file directly in the `Recordings` folder, without a session folder.
+
+The BrainFlow Streamer can also send raw data over a network instead of saving it to a file (see [BrainFlow Streaming Board Feature](#brainflow-streaming-board-feature)).
 
 :::tip
 As a general policy, **the OpenBCI GUI will always store unfiltered data to file. These files will also be contiguous.** This means that if you stop and restart streaming data, a new file will be created within the same Session folder. This allows all users the freedom to select different filters when playing back files in the GUI or in offline data processing pipelines.

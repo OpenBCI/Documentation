@@ -58,7 +58,7 @@ NOTE: Do not use sensor signal with >3.3V amplitude. Signal amplitude higher tha
 
 ### Data
 
-1. Launch the OpenBCI GUI for your operating system following the tutorial for the [OpenBCI GUI](../Software/OpenBCISoftware/01-OpenBCI_GUI.md#running-the-openbci_gui)
+1. Launch the OpenBCI GUI for your operating system following the tutorial for the [OpenBCI GUI](../Software/OpenBCISoftware/01-OpenBCI_GUI.md#install-and-run-the-gui-on-your-operating-system)
 2. Open the Analog Read widget. The sensor(s) data appears here. <div><img src="https://github.com/OpenBCI/Documentation/blob/master/website/docs/assets/CytonImages/Analog_Read.png?raw=true" width="400" /></div>
 3. Flash a light at the photoresistor module and confirm two LEDs light up, and data appears in Analog Read D12. In experimental set-up, place the sensor over a small region of the display that changes brightness when a stimulus is presented.
 4. Press the button module and confirm the button press is logged in Analog Read D13
@@ -70,7 +70,7 @@ Sections below are for those who can't or don't wish to purchase the Cyton Exter
 
 ### Access the Digital Read Widget
 
-Launch the OpenBCI GUI for your operating system following the tutorial for the [OpenBCI GUI](../Software/OpenBCISoftware/01-OpenBCI_GUI.md#running-the-openbci_gui).
+Launch the OpenBCI GUI for your operating system following the tutorial for the [OpenBCI GUI](../Software/OpenBCISoftware/01-OpenBCI_GUI.md#install-and-run-the-gui-on-your-operating-system).
 
 Once the GUI has launched, follow the guide to [connect to the Cyton board from the OpenBCI GUI](../GettingStarted/Boards/01-Cyton_Getting_Started_Guide.md#connect-the-gui-to-your-cyton-board).
 
