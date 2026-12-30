@@ -3,25 +3,31 @@ id: OpenVibe
 title: OpenViBE
 ---
 
+[OpenViBE](https://openvibe.inria.fr/) is a free, open-source program for building brain-computer interface (BCI) experiments. You build your processing pipeline by connecting blocks in a visual editor, without writing code. It is developed by Inria, a French research institute.
+
+:::note
+This guide was written for an older version of OpenViBE. Menu names and screenshots may look different.
+:::
+
 ## Overview
 
-**There are two primary methods for connecting OpenBCI devices to OpenViBE:**
+There are two ways to connect OpenBCI boards to OpenViBE:
 
-1.  Connect the Cyton or Cyton+Daisy using an OpenViBE driver. This method is described below.
-2.  Connect any OpenBCI Board to the OpenBCI GUI, then use the Networking Widget to stream data using the LSL protocol to the OpenViBE Acquisition Server. Start streaming from the GUI first. Select LSL in the OpenViBE Acquisition Server. You should see an option in Driver Properties to select the data stream from the GUI; it is typically auto-detected.
+| Method | Boards | How it works |
+| --- | --- | --- |
+| [Method 1: OpenBCI driver](#method-1-connect-directly-to-cyton-or-cytondaisy-using-dongle) | Cyton, Cyton + Daisy | OpenViBE connects directly to the board through the USB Dongle. |
+| [Method 2: LSL from the OpenBCI GUI](#method-2-stream-from-the-openbci-gui-to-openvibe-via-lsl) | Any OpenBCI board, including Ganglion | The OpenBCI GUI connects to the board and streams data to OpenViBE using [LSL](Software/CompatibleThirdPartySoftware/04-LSL.md). |
 
 ## Setting Up Your Environment
 
-**Windows**: Follow the [OpenBCI on Windows](Troubleshooting/04-FTDI_Fix_Windows.md) tutorial to properly connect your OpenBCI board on Windows. Then, continue with this tutorial.
+OpenViBE's [supported architectures page](https://openvibe.inria.fr/supported-architectures/) lists **Windows 10 and 11** and some Linux distributions (Ubuntu and Fedora). macOS is not on the list.
 
-**OS X**: Visit the [Windows VirtualBox installation tutorial](Software/CompatibleThirdPartySoftware/07-VirtualBox.md) first, then follow these instructions. Note: you may have difficulty streaming live from your OpenBCI board to OpenViBE within a VM.
-
-**Linux**: [Linux builds](http://openvibe.inria.fr/downloads/) of OpenViBE also work. Some Linux users might find this guide useful, but keep in mind it is meant primarily for Mac and Windows 7.
+- **Windows**: Follow the [FTDI Buffer Fix on Windows](Troubleshooting/04-FTDI_Fix_Windows.md) tutorial to properly connect your OpenBCI board. Then, continue with this tutorial.
+- **Linux**: Follow the [FTDI Buffer Fix on Linux](Troubleshooting/03-FTDI_Fix_Linux.md) tutorial. This guide was written for Windows, so the serial port of your Dongle will have a different name (for example, `/dev/ttyUSB0` instead of `COM3`).
 
 ## Installation
 
-Make sure you have a running Windows 7, 8.1, or 10 machine (either a VM or native).
-Download the latest OpenViBE software from their [website](http://openvibe.inria.fr/downloads/).
+Download the latest OpenViBE installer from the [OpenViBE downloads page](https://openvibe.inria.fr/downloads/).
 
 ## Method 1: Connect Directly to Cyton or Cyton+Daisy using Dongle
 
@@ -43,7 +49,7 @@ Start the OpenViBE Signal Acquisition Server (SAS). **C: &gt; Program Files &gt;
 
 ### Configure OpenViBE Designer
 
-**[Click here to download the OpenBCI-OpenViBE example XML File.](https://github.com/openbci-archive/Docs/blob/master/assets/files/Start_OBCI_Cyton.xml)** This file is a pre-made graph that will display both the EEG channels and the AUX channels. For the V3 board, the AUX channels correspond to accelerometer values in the three cardinal directions.
+**[Click here to download the OpenBCI-OpenViBE example XML File.](https://raw.githubusercontent.com/openbci-archive/Docs/master/assets/files/Start_OBCI_Cyton.xml)** This file is a pre-made graph that will display both the EEG channels and the AUX channels. For the Cyton, the AUX channels correspond to accelerometer values in the three cardinal directions.
 
 Open the OpenViBE Designer GUI. If you are not using the example XML file, a blank page should open as shown below:
 
@@ -65,11 +71,11 @@ Return to the OpenViBE designer GUI. Click the play button from the top toolbar.
 
 You're now streaming data from your OpenBCI board to OpenViBE! Feel free to explore the other tools OpenViBE has to offer.
 
-## Method 2: Stream from the OpenBCI GUI to OpenViBE
+## Method 2: Stream from the OpenBCI GUI to OpenViBE via LSL
 
 Please, refer to the following screenshot, YouTube video and/or steps below. For example, you can stream Ganglion from the OpenBCI GUI to OpenVibe, as seen in the screenshot. Here is a [YouTube Video to document this method in detail.](https://www.youtube.com/watch?v=97rNewfbTKA)
 
-**[Click here to download the OpenBCI-OpenViBE example XML File.](https://github.com/openbci-archive/Docs/blob/master/assets/files/Start_OBCI_Cyton.xml)** This file is a pre-made graph that will display both the EEG channels and the AUX channels. For the V3 board, the AUX channels correspond to accelerometer values in the three cardinal directions.
+**[Click here to download the OpenBCI-OpenViBE example XML File.](https://raw.githubusercontent.com/openbci-archive/Docs/master/assets/files/Start_OBCI_Cyton.xml)** This file is a pre-made graph that will display both the EEG channels and the AUX channels. For the Cyton, the AUX channels correspond to accelerometer values in the three cardinal directions.
 
 _We do not need the objects on the right to handle AUX channels. Sever the connection to the Aux data processing, since we will be sending just four channels TimeSeries data over LSL._
 
@@ -95,8 +101,8 @@ Here is what the Acquisition Server Console Log should read when successfully co
 
 For more advanced tutorials using OpenBCI and OpenViBE, check out [Jeremy Frey's blog](http://blog.jfrey.info/). He has done both a [P300 Speller](http://blog.jfrey.info/2015/02/04/openbci-p300-coadapt/) and a [Motor Imagery Classifier](http://blog.jfrey.info/2015/03/03/openbci-motor-imagery/).
 
-For an example of a more advanced OpenViBE setup with OpenBCI, open the attached [xml file](https://github.com/openbci-archive/Docs/blob/master/assets/files/Start_OBCI_Cyton.xml) in the OpenViBE designer GUI. This file is a pre-made graph that will display both the EEG channels and the AUX channels. For the V3 board, the AUX channels correspond to accelerometer values in the three cardinal directions.
+For an example of a more advanced OpenViBE setup with OpenBCI, open the attached [xml file](https://raw.githubusercontent.com/openbci-archive/Docs/master/assets/files/Start_OBCI_Cyton.xml) in the OpenViBE designer GUI. This file is a pre-made graph that will display both the EEG channels and the AUX channels. For the Cyton, the AUX channels correspond to accelerometer values in the three cardinal directions.
 
-To learn more about OpenViBE, take a look at their documentation [here.](http://openvibe.inria.fr/documentation-index/)
+To learn more about OpenViBE, take a look at their documentation [here](https://openvibe.inria.fr/documentation-index/).
 
-Build something new with OpenBCI and OpenViBE? Post about it on our [community page!](http://openbci.com/community/)
+Build something new with OpenBCI and OpenViBE? Post about it on our [Community page](https://openbci.com/community/)!

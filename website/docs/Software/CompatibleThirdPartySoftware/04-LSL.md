@@ -3,94 +3,83 @@ id: LSL
 title: Lab Streaming Layer (LSL)
 ---
 
-[Lab Streaming Layer](https://github.com/sccn/labstreaminglayer) (LSL) is a system for synchronizing streaming data for live analysis or recording. LSL is a good way to send your OpenBCI stream to applications that can record or manipulate the data, such as MATLAB (see our MATLAB tutorial for using LSL in this context).
+[Lab Streaming Layer](https://github.com/sccn/labstreaminglayer) (LSL) is a free, open-source system for streaming, synchronizing, and recording data from one or more devices. It is a good way to send your OpenBCI data to other programs or to your own code, for example, in Python, [MATLAB](Software/CompatibleThirdPartySoftware/01-Matlab.md#method-2-stream-live-time-series-data-from-the-openbci-gui-via-lsl), or [OpenViBE](Software/CompatibleThirdPartySoftware/03-OpenViBE.md).
 
-This tutorial will show you how to set up LSL using the OpenBCI Python API and explain the various ways you can use LSL to perform experiments or record data.
+This guide shows you how to stream data from the OpenBCI GUI over LSL, and then record it or use it in your own code.
 
-## Setup
+## What You Need
 
-1.  **Download or clone the [OpenBCI_GUI](https://github.com/OpenBCI/OpenBCI_GUI) repo from Github.**
+To stream your data over LSL, you only need the [OpenBCI GUI](Software/OpenBCISoftware/01-OpenBCI_GUI.md).
 
-2.  **Download or clone the [Lab Streaming Layer (LSL)](https://github.com/labstreaminglayer/App-LabRecorder) repo from Github.**
+LSL works with Python, MATLAB, C, C++, C#, and Java, so you can use the live stream in your own code. You need the LSL library for your programming language. The examples in this guide use Python, with the [`pylsl`](https://github.com/labstreaminglayer/pylsl) library. For the other languages, see the [LSL code examples](https://labstreaminglayer.readthedocs.io/dev/examples.html). Some programs, like [OpenViBE](Software/CompatibleThirdPartySoftware/03-OpenViBE.md), can also receive LSL streams directly.
 
-3.  **Download and install [Python](https://www.python.org/downloads/) (either version 2 or 3).**
-    Python might already be installed on your computer. Type `python --version` to check if you have Python version 2 or 3 installed.
-4.  **Install Python requirements**
-    To use this program, you need the following Python packages installed:
+[LabRecorder](https://github.com/labstreaminglayer/App-LabRecorder/releases), on the other hand, is a tool for recording LSL streams to a file. It can save streams from several devices together in one `.xdf` file. You only need it if you want to record. It is available for Windows, macOS, and Ubuntu.
 
-- pylsl (version 1.10.5 or greater)
-- pyserial (version 3.1.1 or greater)
-- numpy (version 1.11.1 or greater)
-- brainflow (version 5.10.0 or greater)
+## Stream from the OpenBCI GUI
 
-To automatically install the required packages using pip, navigate to the "Networking-Test-Kit/LSL/" folder in your command line or terminal, and type:
+1. Open the OpenBCI GUI and start a session with your board.
+2. Open the **Networking** widget and select **LSL** from the protocol dropdown in the top right of the widget.
+3. Choose the data type for each stream (for example, Time Series, FFT, or Band Power). You can send **up to three streams at once**.
 
-```
+   <div align="center">
+       ![Networking Widget LSL](../../assets/SoftwareImages/OpenBCISoftware/GUIv6.0.0_Networking_LSL.png)
+   </div>
 
-pip install --upgrade numpy brainflow pylsl
+4. Click **Start LSL Stream**.
 
-```
-
-:::note
-
-`pip` may have issues installing `numpy` and `scipy` for some users. Install these manually if you encounter problems.
-
-If you get the message `pip: command not found`, you need to install pip using `sudo easy_install pip`. Then, retry the command above.
+:::important
+Keep the widget for your chosen data type open in the GUI (for example, the FFT widget if you are streaming FFT data). See the [Networking widget guide](Software/OpenBCISoftware/02_GUI_Widget_Guide.md#networking) for details.
 :::
 
-## Usage
+## Record with LabRecorder
 
-### Simple Stream
+1. Download and open [LabRecorder](https://github.com/labstreaminglayer/App-LabRecorder/releases).
+2. With the GUI streaming, click **Update** in LabRecorder. Your GUI streams should appear in the list.
 
-Open the OpenBCI GUI and click on the Networking widget. In the Networking Widget, you can select the LSL protocol and have three data streams:
+   ![Lab Recorder](../../assets/SoftwareImages/CompatibleThirdPartySoftwareImages/LabRecorder_Networking.png)
 
-<div align="center">
-    ![Networking Widget LSL](../../assets/SoftwareImages/OpenBCISoftware/GUIv6.0.0_Networking_LSL.png)
-</div>
+3. Select the streams you want, choose where to save the file, and click **Start**.
 
-Open your Lab Recorder from the LSL repo. Once you click on "Start LSL Stream," you will be able to see the three data streams in the Lab Recorder application.
+## Read the Stream in Python
 
-![Lab Recorder](../../assets/SoftwareImages/CompatibleThirdPartySoftwareImages/LabRecorder_Networking.png)
+The GUI's [Networking Test Kit](https://github.com/OpenBCI/OpenBCI_GUI/tree/master/Networking-Test-Kit/LSL) has ready-to-run Python scripts for LSL. For example:
 
-### Configuring the board from the command line interface
+| Script | What it does |
+| --- | --- |
+| [`lslStreamTest.py`](https://github.com/OpenBCI/OpenBCI_GUI/blob/master/Networking-Test-Kit/LSL/lslStreamTest.py) | Finds a stream of type `EEG`, reads it for 10 seconds, and prints the data and the sampling rate. Use it to check that the GUI is streaming correctly. |
+| [`lslStreamTest_3Streams.py`](https://github.com/OpenBCI/OpenBCI_GUI/blob/master/Networking-Test-Kit/LSL/lslStreamTest_3Streams.py) | Reads three streams at the same time (types `EEG`, `AUX`, and `FOCUS`) and reports their sampling rates. |
 
-You can also configure board settings from this interface. For full information regarding board settings and commands, see the [Cyton board programming tutorial](Cyton/05-Cyton_Board_Programming_Tutorial.md).
+The [LSL folder](https://github.com/OpenBCI/OpenBCI_GUI/tree/master/Networking-Test-Kit/LSL) has more examples, for FFT and band power data. Some of these were written for older GUI versions, so you may need to adjust them.
 
-To enter Channel Settings mode, you need to enter an "x", followed by certain channel settings, and then an "X". For example:
+To run a script:
 
-```
+1. Download or clone the [OpenBCI_GUI repository](https://github.com/OpenBCI/OpenBCI_GUI).
+2. Install the Python packages used by the scripts in the LSL folder:
 
- x3020000X
+   ```
+   pip install pylsl numpy matplotlib brainflow
+   ```
 
-```
+3. Start the LSL stream in the GUI, then run the script from the `Networking-Test-Kit/LSL/` folder:
 
-This command will do the following: ‘x’ enters Channel Settings mode. Channel 3 is set up to be powered up, with gain of 2, normal input, removed from BIAS generation, removed from SRB2, removed from SRB1. The final ‘X’ latches the settings to the ADS1299 channel settings register.
+   ```
+   python lslStreamTest.py
+   ```
 
-To view current board and register settings, enter: `?`
+There is also an [OpenBCI_LSL_Stream_Test.m](https://github.com/OpenBCI/OpenBCI_GUI/blob/master/Networking-Test-Kit/LSL/OpenBCI_LSL_Stream_Test.m) script for MATLAB. See the [MATLAB guide](Software/CompatibleThirdPartySoftware/01-Matlab.md#method-2-stream-live-time-series-data-from-the-openbci-gui-via-lsl) for how to set up LSL in MATLAB.
 
-If you get an error message at any point while using the command line interface, check the Troubleshooting section, or pull up an issue on the Github repository.
+## Streaming to LSL Without the GUI
 
-**Changing Channel Locations from the command line interface**
-To change the channel location metadata of the stream, type /loc followed by a space and then a comma-separated list of new set of channel locations. For example, to change the default channel locations to a new set of eight channels, the command might look like this:
-
-```
-
-/loc F3,F4,C3,C4,T3,T4,P3,P4
-
-```
-
-This can only be done while the board is not currently streaming.
-
-## Advanced Settings in LSL
-
-If you would like to modify your LSL streams, you can use the files in Networking-Test-Kit/LSL/. Files include different LSL test streams including band power for all channels, 3 data streams, FFT plot stream, and more.
+If you don't want to use the GUI, the Networking Test Kit also includes [`brainflow_lsl.py`](https://github.com/OpenBCI/OpenBCI_GUI/blob/master/Networking-Test-Kit/LSL/brainflow_lsl.py). It uses [BrainFlow](ForDevelopers/01-SoftwareDevelopment.md) to read data from the board and sends it as an LSL stream. The instructions are in the comments at the top of the script.
 
 ## Troubleshooting
 
-To double check if you are receiving the correct streams, run the script [lslStreamTest](https://github.com/OpenBCI/OpenBCI_GUI/blob/master/Networking-Test-Kit/LSL/lslStreamTest.py). The script will allow you to read multi-channel time series from LSL.
+- **LabRecorder or your script doesn't find the stream:** make sure you clicked **Start LSL Stream** in the GUI and that the GUI session is running. Then click **Update** in LabRecorder, or restart your script.
+- **Streaming between two computers:** both computers must be on the same local network, and your firewall must allow LSL traffic.
+- **Python can't find the LSL library (`liblsl`):** `pylsl` includes it on most computers, but on some Linux systems you need to install it separately. See the [pylsl README](https://github.com/labstreaminglayer/pylsl).
+- For more help, see the [LSL documentation](https://labstreaminglayer.readthedocs.io/).
 
 ## Next Steps
 
-Once you have the Lab Streaming Layer set up with your OpenBCI board, check out these other tutorials to view the stream in a variety of different programs:
-
-[Matlab tutorial](Software/CompatibleThirdPartySoftware/01-Matlab.md)
+- [MATLAB](Software/CompatibleThirdPartySoftware/01-Matlab.md#method-2-stream-live-time-series-data-from-the-openbci-gui-via-lsl): receive the LSL stream in MATLAB.
+- [OpenViBE](Software/CompatibleThirdPartySoftware/03-OpenViBE.md): receive the LSL stream in the OpenViBE Acquisition Server.
